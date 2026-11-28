@@ -429,5 +429,36 @@ if role in ("1", "2"):
 
 print("Error; return to user role")
 ```
+#### User Data (`user_data.py`)
 
+- **Username Validation:** When a new library user registers or a library user wants to change their username, the new username must be entered. The system checks whether the username is already assigned to another user in the file `Library_User_Login_Data.csv`. If the username is already taken, it displays an error and prompts the user to try again; otherwise, it displays “Username is available” and accepts it.
 
+```python
+for user in users:
+    if (
+        new_user_name == user["Username"]
+        and user["UserID"] != current_user_id
+    ):
+        print(
+            "Username already exists\nError; return to new user name"
+        )
+        break
+else:
+    print("Username is available")
+    return new_user_name
+```
+
+- **Password Validation:** When a new library user registers or a library user wants to change their password, the new password must be entered. The system checks whether the password is at least 8 characters long, contains no spaces, and contains at least one digit and one special character. If the password does not meet these criteria, it displays an error and prompts the user to try again; otherwise, it displays a confirmation message.
+
+```python
+if (
+    len(new_password) >= 8
+    and " " not in new_password
+    and any(char.isdigit() for char in new_password)
+    and any(char in string.punctuation for char in new_password)
+):
+    print("The password meets the requirements.")
+    return new_password
+
+print("Error; the password does not meet the requirements.")
+```
