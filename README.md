@@ -425,7 +425,7 @@ The application validates user input to ensure data integrity and a smooth user 
 role = input("Choose 1 or 2: ").strip()
 
 if role in ("1", "2"):
-  break
+    break
 
 print("Error; return to user role")
 ```
