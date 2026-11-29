@@ -72,9 +72,10 @@ def get_password():
             and any(char.isdigit() for char in new_password)
             and any(char in string.punctuation for char in new_password)
         ):
+            print("The password meets the requirements.")
             return new_password
 
-        print("The password does not meet the requirements.")
+        print("Error; the password does not meet the requirements.")
 
 
 def get_email(users, current_user_id=None):

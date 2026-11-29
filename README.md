@@ -1,55 +1,62 @@
-# Brugg - Team - D - Library Book Sorting System 📚
+# Brugg - Team - D - Digital Library Management System 📚
 
 ## Authors 👥
 
 - Amreen Anis Ahmed Khan: amreenanisahmed.khan@students.fhnw.ch
 - Patrick Frick: patrick.frick@students.fhnw.ch
 
-## Project Objectives According to Template 📄
-
-This project is intended to:
-
-- Practice the complete process from problem analysis to implementation
-- Apply basic Python programming concepts learned in the Programming Foundations module
-- Demonstrate the use of console interaction, data validation, and file processing
-- Produce clean, well-structured, and documented code
-- Prepare students for teamwork and documentation in later modules
-
 ## Statement of Integrity 📜
 
-We hereby declare
+We hereby commit:
 
-- To clearly document the use of generative AI
+- To clearly document the use of generative AI and other tools
 - To divide the work fairly and contribute equally to the project
-- Cite external sources when necessary
+- To cite external sources when necessary
 
-## Information About the Database 💾
+## Declaration of Used Aids 🛠️
 
-In this project a database will be used:
-
-- This database is fictive
-- It was created with ChatGPT
--  It is considered a tool to demonstrate our program
+| Aid | Purpose | Area |
+|---|---|---|
+|ChatGPT|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
+|ChatGPT|Debugging and discovering potential errors|Source code|
+|ChatGPT|Feedback and suggestions for improvement|Source code review|
+|ChatGPT|Generating fictional datasets|CSV data files|
+|ChatGPT|Linguistic, grammatical and structural review|Project documentation|
+|ChatGPT|Assistance with the use of Mermaid|Visualizing program flow logic|
 
 ## Tools and Programming Languages 🛠️
 
-- Python
-- Git and Github
-- Mermaid
-- ChatGPT
+| Tool / Technology | Purpose |
+|---|---|
+|Python|Programming language|
+|Visual Studio Code|Development environment|
+|Git|Version control|
+|GitHub|Repository hosting and collaboration|
+|Mermaid|Visualization of program flow logic|
+|Markdown|Project documentation|
+|CSV|Data storage and file processing|
+|pycodestyle |Checking compliance with PEP 8|
+|PowerPoint|Project presentation|
+|Canva|Sourcing animations and visuals for the PowerPoint presentation|
 
 ## Analysis 📝 
 
 ### Problem
+Managing and using a digital library without a centralized system can be time-consuming and can lead to errors and inaccurate information.
+
+Library users need a centralized system where they can view their personal data, keep track of their borrowed books and membership fees, and search for books to borrow.
+
+Librarians require a centralized system where they can view and manage the library's book inventory, add new books, update book information and remove books.
 
 ### Scenario 
+The Digital Library Management System addresses these problems by providing a centralized platform. Library users can select their role, register or log in, and manage their account information, view membership fees and borrow books. Librarians can select their role and log in to manage and maintain the library's book inventory.
 
 ### User Roles
 
 | Role | Description |
 |---|---|
-|Librarian| |
-|Library user| |
+|Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory.|
+|Library user|A registered member of the library who can manage their personal information, view their membership fees, and borrow and rate books.|
 
 ### User Stories 📖
 
@@ -393,11 +400,70 @@ Given a new rating is submitted or an existing rating is updated
  Then the book's average rating should be recalculated automatically.
 >>>>>>> ecedd29418f26052ee4f4b03b9862d4a5012ca26
 
-## Program Structure 🏛️
+## Project Requirements ✅
 
-### Decision and Control Flow Logic
+### 1. Interactive App (Console Input)
+The application interacts with the user via the console. Users can:
 
-We used Mermaid to create ours flowcharts for our decision and control flow logic and used ChatGPT to help us learn the commands in Mermaid. We uploaded a Cheatsheet ChatGPT created for us to use Mermaid: Mermaid Cheat Sheet.md
+- Choose their role
+- Register a new library user account
+- Log in using their credentials
+- View and manage information based on their role
+- View membership fees and manage fee notifications
+- Search for, borrow, and rate books
+- Access role-specific book management features
 
-The flowchart can be viewed in the file: Flowchart.md.
+### 2. Data Validation
 
+The application validates user input to ensure data integrity and a smooth user experience. Data validation is implemented in the main program and the corresponding modules. The following examples demonstrate how user input is validated:
+
+#### Main Program (`main.py`)
+
+- **Role Selection:** When the user enters 1 or 2, the system accepts the role selection; otherwise, it displays an error message and prompts the user to try again:
+
+```python
+role = input("Choose 1 or 2: ").strip()
+
+if role in ("1", "2"):
+    break
+
+print("Error; return to user role")
+```
+#### User Data (`user_data.py`)
+
+- **Username Validation:** When a new library user registers or a library user wants to change their username, the new username must be entered. The system checks whether the username is already assigned to another user in the file `Library_User_Login_Data.csv`. If the username is already taken, it displays an error and prompts the user to try again; otherwise, it displays “Username is available” and accepts it.
+
+```python
+for user in users:
+    if (
+        new_user_name == user["Username"]
+        and user["UserID"] != current_user_id
+    ):
+        print(
+            "Username already exists\nError; return to new user name"
+        )
+        break
+else:
+    print("Username is available")
+    return new_user_name
+```
+
+- **Password Validation:** When a new library user registers or a library user wants to change their password, the new password must be entered. The system checks whether the password is at least 8 characters long, contains no spaces, and contains at least one digit and one special character. If the password does not meet these criteria, it displays an error and prompts the user to try again; otherwise, it displays a confirmation message.
+
+```python
+if (
+    len(new_password) >= 8
+    and " " not in new_password
+    and any(char.isdigit() for char in new_password)
+    and any(char in string.punctuation for char in new_password)
+):
+    print("The password meets the requirements.")
+    return new_password
+
+print("Error; the password does not meet the requirements.")
+```
+### 3. File Processing
+
+## Implementation ⚙️
+
+## Team & Contributions 👥
