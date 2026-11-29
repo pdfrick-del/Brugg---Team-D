@@ -2,7 +2,7 @@
 import getpass
 from pathlib import Path
 
-from modules import user_data
+from modules import Books_Inventory, Sort_and_Filter, user_data
 
 # ---Variables for the Code---
 CSV_PATH = (
@@ -80,25 +80,28 @@ def librarian_menu(user):
             print("Error; return to options.")
 
         if choice_options == "1":
-            pass
+            Books_Inventory.add_book()
 
         elif choice_options == "2":
-            pass
+            Books_Inventory.update_book()
 
         elif choice_options == "3":
-            pass
+            Books_Inventory.delete_book()
 
         elif choice_options == "4":
-            pass
+            Books_Inventory.view_catalog()
 
         elif choice_options == "5":
-            pass
+            Sort_and_Filter.filter_menu()
 
         elif choice_options == "6":
-            pass
+            books = Sort_and_Filter.load_books()
+            sorted_books = Sort_and_Filter.choose_sort(books)
+            if sorted_books is not None:
+                Sort_and_Filter.display_books(sorted_books)
 
         elif choice_options == "7":
-            pass
+            Sort_and_Filter.filter_and_sort()
 
         elif choice_options == "8":
             print("logging out; return to choice")

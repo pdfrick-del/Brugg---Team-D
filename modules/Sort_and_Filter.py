@@ -19,8 +19,6 @@ def load_books():
     except FileNotFoundError:
         return []
 
-books = load_books()
-
 # ==========================
 # Display Books
 # ==========================
@@ -279,30 +277,31 @@ def filter_menu():
 
 # ==========================
 
-while True:
+def main():
+    """Run the standalone filter and sort menu."""
+    while True:
+        print("======= Filter Or Sort Books ========")
+        print("1. Filter")
+        print("2. Sort")
+        print("3. Filter and Sort")
+        print("4. Exit")
 
-    print("======= Filter Or Sort Books ========")
-    print("1. Filter")
-    print("2. Sort")
-    print("3. Filter and Sort")
-    print("4. Exit")
+        choice = input("Enter your choice: ").strip()
 
-    choice = input("Enter your choice : ")
+        if choice == "1":
+            filter_menu()
+        elif choice == "2":
+            sorted_books = choose_sort(load_books())
+            if sorted_books is not None:
+                display_books(sorted_books)
+        elif choice == "3":
+            filter_and_sort()
+        elif choice == "4":
+            print("Goodbye")
+            break
+        else:
+            print("Invalid choice")
 
-    if choice == "1":
-        filter_menu()
 
-    elif choice=="2":
-        sorted_books = choose_sort(books)
-        if sorted_books is not None:
-            display_books(sorted_books)
-
-    elif choice=="3":
-        filter_and_sort()
-
-    elif choice == "4":
-        print("Goodbye")
-        break
-    
-    else:
-        print("Invalid choice")
+if __name__ == "__main__":
+    main()
