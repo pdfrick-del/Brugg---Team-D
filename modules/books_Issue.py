@@ -52,7 +52,7 @@ def _expire_borrowings(today=None):
 
         expiry_date = date.fromisoformat(record["Expiry_Date"])
         if expiry_date <= today:
-        
+
             record["Status"] = "Returned"
             record["Return_Date"] = expiry_date.isoformat()
             changed = True
