@@ -123,136 +123,154 @@ As a librarian, I want to select my user role and log in to my account so that I
 - When the librarian has submitted their ID and password.
 - Then the system verifies these credentials; if correct, the user is logged in, else they get an error message and get back to the start of the login for the librarian.
 
-### User Story 3: Manage Books- Amreen 
+### User Story 3: Manage Books - Amreen
 
 As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate, up-to-date, and available for members to search, borrow, and return books.
-#### Feature A: Add Book
+
+### Feature A: Add Book
 #### AC1: Add a New Book
--Given the librarian wants to add a new book to the catalog
--When the librarian enters the following mandatory information:
- Title,Author,ISBN,Genre/Category,Publication Year,Quantity and submits the book details 
--Then the book is added to the catalog successfully.
+• Given the librarian wants to add a new book to the catalog.
+• When the librarian enters the following mandatory information: Title, Author, ISBN, Genre/Category, Publication Year, Quantity and    submits the book details.
+• Then the book is added to the catalog successfully.
+
 #### AC2: Validate Required Fields
--Given the librarian is adding a new book
--When one or more mandatory fields are empty
--Then the system displays a validation message: Field/s is empty then the book is not added to the catalog.
+• Given the librarian is adding a new book.
+• When one or more mandatory fields are empty.
+• Then the system displays a validation message: Field/s is empty and the book is not added to the catalog.
+
 #### AC3: Prevent Duplicate ISBNs
--Given a book with the same ISBN already exists in the catalog
--When the librarian attempts to add another book using that ISBN
--Then the system rejects the request and displays the message:ISBN already exists.
+• Given a book with the same ISBN already exists in the catalog.
+• When the librarian attempts to add another book using that ISBN.
+• Then the system rejects the request and displays the message: ISBN already exists.
+
 #### AC4: Confirm Successful Addition
--Given valid book information is provided
--When the book is successfully saved
--Then the system displays the message:Book added successfully and the book appears in the catalog.
-#### Feature B: Update Book
+• Given valid book information is provided.
+• When the book is successfully saved.
+• Then the system displays the message: Book added successfully and the book appears in the catalog.
+
+### Feature B: Update Book
 #### AC5: Update Existing Book Details
--Given a book exists in the catalog
--When the librarian selects the book and updates one or more of the following fields:
- Title,Author,Genre,Publication Year and book type 
--Then the book information is updated successfully.
+• Given a book exists in the catalog.
+• When the librarian selects the book and updates one or more of the following fields: Title, Author, Genre, Publication Year, and Book Type.
+• Then the book information is updated successfully.
+
 #### AC6: Book Must Exist Before Update
--Given the librarian wants to update a book
--When the specified book cannot be found in the catalog
--Then the system displays the message: Book not found and no updates are made.
+• Given the librarian wants to update a book.
+• When the specified book cannot be found in the catalog.
+• Then the system displays the message: Book not found and no updates are made.
+
 #### AC7: Confirm Successful Update
--Given a valid book exists in the catalog
--When the librarian saves the updated information
--Then the system displays the message:Book updated successfully.
-#### Feature C: Delete Book
+• Given a valid book exists in the catalog.
+• When the librarian saves the updated information.
+• Then the system displays the message: Book updated successfully.
+
+### Feature C: Delete Book
 #### AC8: Delete Existing Book
--Given a book exists in the catalog
--When the librarian selects the delete option
--Then the book is removed from the catalog and the system displays the message:Book has been deleted.
+• Given a book exists in the catalog.
+• When the librarian selects the delete option.
+• Then the book is removed from the catalog and the system displays the message: Book has been deleted.
+
 #### AC9: Book Must Exist Before Deletion
--Given the librarian wants to delete a book
--When the specified book cannot be found in the catalog
--Then the system displays the message: Book not found and no deletion occurs.
+• Given the librarian wants to delete a book.
+• When the specified book cannot be found in the catalog.
+• Then the system displays the message: Book not found and no deletion occurs.
+
 #### AC10: Catalog Updated After Deletion
--Given a book has been deleted successfully
--When the librarian views the catalog
--Then the deleted book is no longer displayed in the catalog.
+• Given a book has been deleted successfully.
+• When the librarian views the catalog.
+• Then the deleted book is no longer displayed in the catalog.
 
-### User Story 4: Filter and Sort Books- Amreen
+### User Story 4: Filter and Sort Books - Amreen
 
-As a librarian, I want to filter books by title, author name, publication year and  genre and sort the filtered results by these attributes so that I can quickly locate specific books and organize the displayed catalog without changing the stored book information.
-### Acceptance Criteria
+As a librarian, I want to filter books by title, author name, publication year and genre and sort the filtered results by these attributes so that I can quickly locate specific books and organize the displayed catalog without changing the stored book information.
+
 #### AC1: Filter by Title
--Given a list of books exists in the catalog
--When the librarian enters a title or part of a title as a filter
--Then only books with matching titles are displayed.
+• Given a list of books exists in the catalog.
+• When the librarian enters a title or part of a title as a filter.
+• Then only books with matching titles are displayed.
+
 #### AC2: Filter by Author
--Given books with different authors exist
--When the librarian enters an author name as a filter
--Then only books written by the matching author are displayed.
+• Given books with different authors exist.
+• When the librarian enters an author name as a filter.
+• Then only books written by the matching author are displayed.
+
 #### AC3: Filter by Publication Year
--Given books have publication years
--When the librarian enters a publication year as a filter
--Then only books published in that year are displayed.
+• Given books have publication years.
+• When the librarian enters a publication year as a filter.
+• Then only books published in that year are displayed
+
 #### AC4: Filter by Genre
--Given books belong to multiple genres
--When the librarian selects a genre filter
--Then only books belonging to that genre are displayed.
-#### AC5: Sort by Title
--Given one or more books are displayed
--When the librarian selects "Sort by Title"
--Then the displayed books are ordered alphabetically from A-Z by title.
-#### AC6: Sort by Author
--Given one or more books are displayed
--When the librarian selects "Sort by Author"
--Then the displayed books are ordered alphabetically A-Z by author name.
-#### AC7: Sort by Publication Year
--Given one or more books are displayed
--When the librarian selects "Sort by Publication Year"
--Then the displayed books are ordered from oldest to newest.
-#### AC8: Sort by Genre
--Given one or more books are displayed
--When the librarian selects "Sort by Genre"
--Then the displayed books are ordered alphabetically by genre.
-#### AC9: Filter and Sort Combined
--Given a filter has been applied
--When the librarian selects a sorting option
--Then only the filtered books are displayed and sorted according to the selected attribute.
-#### AC10: No Matching Results
--Given books exist in the catalog
--When the applied filter does not match any books
--Then the system displays the message: No matching books found
-#### AC11: Empty Catalog Handling
--Given no books exist in the catalog
--When the librarian requests filtering or sorting
--Then the system displays the message:No books available
+• Given books belong to multiple genres.
+ • When the librarian selects a genre filter.
+ • Then only books belonging to that genre are displayed.
  
-### User Story 5 : Issue Books- Amreen
+#### AC5: Sort by Title
+• Given one or more books are displayed.
+• When the librarian selects "Sort by Title".
+• Then the displayed books are ordered alphabetically from A-Z by title.
+
+#### AC6: Sort by Author
+• Given one or more books are displayed.
+• When the librarian selects "Sort by Author".
+• Then the displayed books are ordered alphabetically A-Z by author name.
+
+#### AC7: Sort by Publication Year
+• Given one or more books are displayed.
+• When the librarian selects "Sort by Publication Year".
+• Then the displayed books are ordered from oldest to newest.
+
+#### AC8: Sort by Genre
+• Given one or more books are displayed.
+• When the librarian selects "Sort by Genre".
+• Then the displayed books are ordered alphabetically by genre.
+
+#### AC9: Filter and Sort Combined
+• Given a filter has been applied.
+• When the librarian selects a sorting option.
+• Then only the filtered books are displayed and sorted according to the selected attribute.
+
+#### AC10: No Matching Results
+• Given books exist in the catalog.
+• When the applied filter does not match any books.
+• Then the system displays the message: No matching books found.
+
+#### AC11: Empty Catalog Handling
+• Given no books exist in the catalog.
+• When the librarian requests filtering or sorting.
+• Then the system displays the message: No books available.
+
+### User Story 5: Issue Books - Amreen
 
 As a registered library user, I want to issue an available book from the online library system. The system shall authenticate the user, verify the existence and availability of the selected book, create a borrowing record and provide clear confirmation or error notifications based on the outcome of the request.
 
 #### AC1: User Must Be Registered and Logged In
- -Given the user wants to issue a book
- -When the user logs in using valid credentials
- -Then the system verifies the user's account and allows the book issuing process to continue.
+• Given the user wants to issue a book.
+• When the user logs in using valid credentials.
+• Then the system verifies the user's account and allows the book issuing process to continue.
 
 #### AC2: Book Must Exist
- -Given the user wants to issue a book
- -When the user selects or searches for a book by title, author or ISBN
- -Then the system verifies that the book exists in the catalog and allows the issuing process to continue.
+• Given the user wants to issue a book.
+• When the user selects or searches for a book by title, author, or ISBN
+• Then the system verifies that the book exists in the catalog and allows the issuing process to continue.
 
 #### AC3: Book Must Be Available
- -Given the user has selected an book
- -When the user requests to issue the book
- -Then the system checks whether the book is available and allows the issue request to proceed if access is available; otherwise, the system displays the message: Book currently unavailable.
+• Given the user has selected a book.
+• When the user requests to issue the book.
+• Then the system checks whether the book is available and allows the issue request to proceed if access is available; otherwise, the system displays the message: Book currently unavailable.
 
 #### AC4: Successful Issue Confirmation
- -Given all validation checks have passed
- -When the book is issued successfully
- -Then the system displays: Book issued successfully.
+• Given all validation checks have passed.
+• When the book is issued successfully.
+• Then the system displays: Book issued successfully.
 
 #### AC5: User or Book Not Found
- -Given the user initiates an book issue request
- -When the user account or book does not exist
- -Then the system rejects the request and displays one of the following messages:
-  User not found.E-book not found.
+• Given the user initiates a book issue request.
+• When the user account or book does not exist.
+• Then the system rejects the request and displays one of the following messages:
+ • User not found
+ • E-book not found
  
 ### User Story 6: Membership Fees - Patrick:
-
 As a library user, I want to view my membership fees so that I know which I have paid lately and which are still outstanding.
 
 #### AC1: Viewing membership fees
