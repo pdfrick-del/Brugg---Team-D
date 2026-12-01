@@ -166,22 +166,37 @@ def delete_book():
     print("Book has been deleted")
 
 
-def view_catalog():
+def search_books(search_text):
+    """Return catalog books matching a name, author, or ISBN query."""
+    search_text = search_text.strip().casefold()
+    if not search_text:
+        return []
 
     with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
-        columns = [
-            ("Sr_No", "Serial No"),
-            ("Book_Name", "Book Name"),
-            ("Author", "Author"),
-            ("Genre", "Genre"),
-            ("PageCount_DurationMinutes", "Pages/Duration"),
-            ("Publication_Year", "Publication Year"),
-            ("ISBN_Number", "ISBN Number"),
-            ("Book_Type", "Book Type"),
-        ]
-        books = list(reader)
+        books = list(csv.DictReader(file))
 
+    return [
+        book
+        for book in books
+        if any(
+            search_text in (book.get(field) or "").casefold()
+            for field in ("Book_Name", "Author", "ISBN_Number")
+        )
+    ]
+
+
+def _display_books(books):
+    """Display catalog records in a table."""
+    columns = [
+        ("Sr_No", "Serial No"),
+        ("Book_Name", "Book Name"),
+        ("Author", "Author"),
+        ("Genre", "Genre"),
+        ("PageCount_DurationMinutes", "Pages/Duration"),
+        ("Publication_Year", "Publication Year"),
+        ("ISBN_Number", "ISBN Number"),
+        ("Book_Type", "Book Type"),
+    ]
     headers = [label for _, label in columns]
     rows = [
         [book.get(field) or "" for field, _ in columns]
@@ -204,6 +219,28 @@ def view_catalog():
     for row in rows:
         print(format_row(row))
     print(border)
+
+
+def search_book():
+    """Prompt for a book name, author, or ISBN and display matches."""
+    search_text = input("Enter a book name, author, or ISBN: ").strip()
+    if not search_text:
+        print("Search term cannot be empty")
+        return
+
+    books = search_books(search_text)
+    if not books:
+        print("No matching books found")
+        return
+
+    _display_books(books)
+
+
+def view_catalog():
+    with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
+        books = list(csv.DictReader(file))
+
+    _display_books(books)
 
 
 # Main Menu

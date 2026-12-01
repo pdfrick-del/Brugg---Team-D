@@ -55,7 +55,7 @@ The Digital Library Management System addresses these problems by providing a ce
 
 | Role | Description |
 |---|---|
-|Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory.|
+|Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory, including searching by book name, author, or ISBN.|
 |Library user|A registered member of the library who can manage their personal information, view their membership fees, and borrow and rate books.|
 
 ### User Stories 📖

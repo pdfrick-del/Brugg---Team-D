@@ -65,16 +65,19 @@ def librarian_menu(user):
             "2. Update Book\n"
             "3. Delete Book\n"
             "4. View Catalog\n"
-            "5. Filter Books\n"
-            "6. Sort Books\n"
-            "7. Filter and Sort Books\n"
-            "8. Exit"
+            "5. Search Books\n"
+            "6. Filter Books\n"
+            "7. Sort Books\n"
+            "8. Filter and Sort Books\n"
+            "9. Exit"
         )
 
         while True:
-            choice_options = input("Choose 1 to 8: ").strip()
+            choice_options = input("Choose 1 to 9: ").strip()
 
-            if choice_options in ("1", "2", "3", "4", "5", "6", "7", "8"):
+            if choice_options in (
+                "1", "2", "3", "4", "5", "6", "7", "8", "9"
+            ):
                 break
 
             print("Error; return to options.")
@@ -92,17 +95,20 @@ def librarian_menu(user):
             Books_Inventory.view_catalog()
 
         elif choice_options == "5":
-            Sort_and_Filter.filter_menu()
+            Books_Inventory.search_book()
 
         elif choice_options == "6":
+            Sort_and_Filter.filter_menu()
+
+        elif choice_options == "7":
             books = Sort_and_Filter.load_books()
             sorted_books = Sort_and_Filter.choose_sort(books)
             if sorted_books is not None:
                 Sort_and_Filter.display_books(sorted_books)
 
-        elif choice_options == "7":
+        elif choice_options == "8":
             Sort_and_Filter.filter_and_sort()
 
-        elif choice_options == "8":
+        elif choice_options == "9":
             print("logging out; return to choice")
             return

@@ -4,8 +4,9 @@ from datetime import date
 from pathlib import Path
 
 from modules import (
-    Books_Issue,
+    books_Issue,
     Books_Rating,
+    Books_Inventory,
     user_data,
     membership_fees
 )
@@ -209,11 +210,11 @@ def library_user_menu(user, fees):
         print(
             "What do you want to do", user["Username"], "?\n"
             "1. viewing account information\n"
-            "2. viewing fees\n3. searching books\n"
-            "4. Issued Books\n"
-            "5. Issue a book\n"
-            "6. Log out\n"
-            "7. View book details and rate a book"
+            "2. viewing fees\n"
+            "3. Issued Books\n"
+            "4. Issue a book\n"
+            "5. Log out\n"
+            "6. Rate a book"
         )
 
         while True:
@@ -267,23 +268,9 @@ def library_user_menu(user, fees):
                         )
                         break
 
+                    
+
                     elif choice_edit == "3":
-                        password = getpass.getpass(
-                            "Enter password: ", echo_char="*"
-                        )
-
-                        if password == user["Password"]:
-                            user_data.update_user(
-                                CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
-                                user, "Password",
-                                user_data.get_password()
-                            )
-                            break
-
-                        else:
-                            print("Incorrect password")
-
-                    elif choice_edit == "4":
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
                             user, "Email",
@@ -295,7 +282,7 @@ def library_user_menu(user, fees):
                         )
                         break
 
-                    elif choice_edit == "5":
+                    elif choice_edit == "4":
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
                             user, "Payment_Options",
@@ -303,7 +290,7 @@ def library_user_menu(user, fees):
                         )
                         break
 
-                    elif choice_edit == "6":
+                    elif choice_edit == "5":
                         break
 
                     else:
@@ -371,13 +358,13 @@ def library_user_menu(user, fees):
                     break
 
         if choice_options == "3":
-            break
+            Books_Inventory.search_book()
 
         if choice_options == "4":
-            Books_Issue.display_issued_books(user)
+            books_Issue.display_issued_books(user)
 
         if choice_options == "5":
-            Books_Issue.issue_book(user)
+            books_Issue.issue_book(user)
 
         if choice_options == "7":
             Books_Rating.rate_book(user)
