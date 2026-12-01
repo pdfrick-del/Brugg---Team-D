@@ -13,6 +13,7 @@ RATING_FIELDS = ["User_ID", "Book_ISBN", "Rating"]
 
 
 def _read_csv(file_path, missing_ok=False):
+    """Read CSV records, optionally treating a missing file as empty."""
     try:
         with file_path.open("r", newline="", encoding="utf-8") as file:
             return list(csv.DictReader(file))
@@ -23,6 +24,7 @@ def _read_csv(file_path, missing_ok=False):
 
 
 def _find_book(isbn):
+    """Return a catalog book matching an ISBN, if present."""
     return next(
         (
             book
@@ -50,6 +52,7 @@ def find_books(search_text):
 
 
 def _borrowed_record_matches(record, user_id, isbn):
+    """Check whether a borrowing record matches a user and book."""
     record_user_id = record.get("User_ID") or record.get("UserID") or ""
     record_isbn = (
         record.get("Book_ISBN")
@@ -61,7 +64,7 @@ def _borrowed_record_matches(record, user_id, isbn):
 
 
 def has_borrowed_book(user_id, isbn):
-    """Check all known loan files, including records for books already returned."""
+    """Check current and legacy loan records for this user and book."""
     for file_path in BORROWING_FILES:
         records = _read_csv(file_path, missing_ok=True)
         if any(
@@ -73,10 +76,12 @@ def has_borrowed_book(user_id, isbn):
 
 
 def _load_ratings():
+    """Load saved ratings, returning an empty list if no file exists."""
     return _read_csv(RATINGS_FILE, missing_ok=True)
 
 
 def get_user_rating(user_id, isbn):
+    """Return one user's rating for a book, if present."""
     for rating in _load_ratings():
         if (
             rating.get("User_ID") == user_id
@@ -87,6 +92,7 @@ def get_user_rating(user_id, isbn):
 
 
 def get_rating_summary(isbn):
+    """Return a book's average rating and number of ratings."""
     ratings = [
         int(record["Rating"])
         for record in _load_ratings()
@@ -95,6 +101,35 @@ def get_rating_summary(isbn):
     if not ratings:
         return None, 0
     return sum(ratings) / len(ratings), len(ratings)
+
+
+def _update_catalog_average_rating(isbn):
+    """Persist the current average rating in the book catalog."""
+    average, _ = get_rating_summary(isbn)
+    with CATALOG_FILE.open("r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        fieldnames = list(reader.fieldnames or [])
+        books = list(reader)
+
+    if "Average_Rating" not in fieldnames:
+        fieldnames.append("Average_Rating")
+
+    found = False
+    for book in books:
+        book.setdefault("Average_Rating", "")
+        if book.get("ISBN_Number", "").strip() == isbn:
+            book["Average_Rating"] = (
+                f"{average:.2f}" if average is not None else ""
+            )
+            found = True
+
+    if not found:
+        raise ValueError(f"Book with ISBN {isbn} not found in catalog.")
+
+    with CATALOG_FILE.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(books)
 
 
 def submit_rating(user_id, isbn, rating):
@@ -160,10 +195,12 @@ def submit_rating(user_id, isbn, rating):
         writer.writeheader()
         writer.writerows(saved_ratings)
 
+    _update_catalog_average_rating(isbn)
     return True, "Your rating has been submitted successfully."
 
 
 def _display_book_details(book, user_id):
+    """Show rating details and accept a rating from an eligible user."""
     isbn = book["ISBN_Number"]
     average, count = get_rating_summary(isbn)
     print(f"\n{book['Book_Name']} by {book['Author']}")
@@ -181,7 +218,9 @@ def _display_book_details(book, user_id):
         print("Only users who have borrowed this book can rate it.")
         return
 
-    rating = input("Select a rating from 1-5 stars (or press Enter to return): ")
+    rating = input(
+        "Select a rating from 1-5 stars (or press Enter to return): "
+    )
     if not rating.strip():
         return
 

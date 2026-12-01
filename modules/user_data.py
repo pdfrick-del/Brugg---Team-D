@@ -1,27 +1,24 @@
-# ---Imports for the Code---
 import csv
 import getpass
 import string
 
-# ---Functions for the Code---
 
-
-def load_users(CSV_PATH):
-    """Read users in CSV"""
-    with open(CSV_PATH, "r", newline="", encoding="utf-8") as file:
+def load_users(csv_path):
+    """Load user records from a CSV file."""
+    with open(csv_path, "r", newline="", encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
-def save_users(CSV_PATH, users, fieldnames):
-    """Save new user input in CSV"""
-    with open(CSV_PATH, "w", newline="", encoding="utf-8") as file:
+def save_users(csv_path, users, fieldnames):
+    """Save user records to a CSV file."""
+    with open(csv_path, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames)
         writer.writeheader()
         writer.writerows(users)
 
 
 def get_name():
-    """Enter a new name"""
+    """Prompt for a first and last name."""
     while True:
         new_name = input(
             "Enter your first name and last name: "
@@ -34,7 +31,7 @@ def get_name():
 
 
 def get_username(users, current_user_id=None):
-    """Enter a new username"""
+    """Prompt for a username not used by another account."""
     while True:
         new_user_name = input("Enter new username: ").strip().lower()
 
@@ -56,7 +53,7 @@ def get_username(users, current_user_id=None):
 
 
 def get_password():
-    """Enter a new password"""
+    """Prompt for a password that meets the account requirements."""
     while True:
         new_password = getpass.getpass(
             "Enter new password.\n"
@@ -64,7 +61,8 @@ def get_password():
             "and does not contain any spaces.\n"
             "It must also contain at least one special character "
             "and one number: ",
-            echo_char="*")
+            echo_char="*",
+        )
 
         if (
             len(new_password) >= 8
@@ -79,7 +77,7 @@ def get_password():
 
 
 def get_email(users, current_user_id=None):
-    """Enter a new email"""
+    """Prompt for a valid, unused email address."""
     while True:
         new_email = input("Enter your E-Mail: ").strip().lower()
 
@@ -105,20 +103,20 @@ def get_email(users, current_user_id=None):
             return new_email
 
 
-def update_user(CSV_PATH, Fieldnames, user, field, new_value):
-    """overwrite a userfield in CSV"""
-    users = load_users(CSV_PATH)
+def update_user(csv_path, fieldnames, user, field, new_value):
+    """Update a user's field and save all records to the CSV file."""
+    users = load_users(csv_path)
 
     for account in users:
         if account["UserID"] == user["UserID"]:
             account[field] = new_value
             user[field] = new_value
-            save_users(CSV_PATH, users, Fieldnames)
+            save_users(csv_path, users, fieldnames)
             return
 
 
 def get_payment_options():
-    """Choosing Paymentoption"""
+    """Prompt the user to select an accepted payment option."""
     print("Choose your payment option.\n TWINT\n Bank Card")
 
     while True:

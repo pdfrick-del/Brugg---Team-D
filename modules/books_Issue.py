@@ -1,5 +1,6 @@
 import csv
-from datetime import date, timedelta
+from datetime import date
+from datetime import timedelta
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +19,7 @@ BORROWING_FIELDS = [
 
 
 def _read_csv(file_path, missing_ok=False):
+    """Read CSV records, optionally treating a missing file as empty."""
     try:
         with file_path.open("r", newline="", encoding="utf-8") as file:
             return list(csv.DictReader(file))
@@ -28,6 +30,7 @@ def _read_csv(file_path, missing_ok=False):
 
 
 def _load_borrowings():
+    """Load current and legacy borrowing records."""
     records = _read_csv(BORROWING_FILE, missing_ok=True)
     if LEGACY_BORROWING_FILE != BORROWING_FILE:
         records.extend(_read_csv(LEGACY_BORROWING_FILE, missing_ok=True))
@@ -35,6 +38,7 @@ def _load_borrowings():
 
 
 def _save_borrowings(records):
+    """Write all borrowing records to the current data file."""
     with BORROWING_FILE.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=BORROWING_FIELDS)
         writer.writeheader()
@@ -42,6 +46,7 @@ def _save_borrowings(records):
 
 
 def _expire_borrowings(today=None):
+    """Mark issued books as returned when their due date has passed."""
     today = today or date.today()
     records = _load_borrowings()
     changed = False
@@ -63,6 +68,7 @@ def _expire_borrowings(today=None):
 
 
 def _find_book_by_isbn(isbn):
+    """Return the catalog book matching an ISBN, if present."""
     return next(
         (
             book
@@ -74,12 +80,14 @@ def _find_book_by_isbn(isbn):
 
 
 def _user_exists(user_id):
+    """Check whether a user ID is present in the login data."""
     return bool(user_id) and any(
         user.get("UserID") == user_id for user in _read_csv(USER_FILE)
     )
 
 
 def _find_matching_books(search_text):
+    """Find catalog books by a partial title, author, or ISBN."""
     search_text = search_text.strip().casefold()
     if not search_text:
         return []
@@ -140,6 +148,7 @@ def has_book_access(user_id, isbn, today=None):
 
 
 def display_issued_books(user):
+    """Display books currently issued to a library user."""
     records = _expire_borrowings()
     user_records = [
         record

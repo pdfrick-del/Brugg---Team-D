@@ -1,8 +1,7 @@
-# ---Imports---
-from modules import library_user, librarian
+from modules import librarian
+from modules import library_user
 
 
-# ---User Login---
 def main():
     """Control the main program flow."""
     while True:
@@ -39,6 +38,5 @@ def main():
             print("\nOperation cancelled. Return to main menu.")
 
 
-# ---Execute flow---
 if __name__ == "__main__":
     main()

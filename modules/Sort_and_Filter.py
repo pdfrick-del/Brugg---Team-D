@@ -5,13 +5,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CATALOG_FILE = PROJECT_ROOT / "data" / "fictional_books_catalog.csv"
 
 
-
-# ==========================
-# Load Books
-# ==========================
-
 def load_books():
-
+    """Load catalog records, returning an empty list if unavailable."""
     try:
         with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
             return list(csv.DictReader(file))
@@ -19,12 +14,9 @@ def load_books():
     except FileNotFoundError:
         return []
 
-# ==========================
-# Display Books
-# ==========================
 
 def display_books(books):
-
+    """Print catalog records in aligned columns."""
     if len(books) == 0:
         print("No matching books found")
         return
@@ -34,6 +26,7 @@ def display_books(books):
         ("Author", "Author"),
         ("Genre", "Genre"),
         ("Year", "Publication_Year"),
+        ("Average Rating", "Average_Rating"),
         ("ISBN", "ISBN_Number"),
         ("Book Type", "Book_Type"),
     ]
@@ -59,12 +52,8 @@ def display_books(books):
         ))
 
 
-# ==========================
-# Filter Functions
-# ==========================
-
 def filter_by_title(books):
-
+    """Return books whose titles contain the entered text."""
     title = input("Enter title or part of title: ").lower()
 
     filtered_books = []
@@ -78,7 +67,7 @@ def filter_by_title(books):
 
 
 def filter_by_author(books):
-
+    """Return books whose authors contain the entered text."""
     author = input("Enter author name: ").lower()
 
     filtered_books = []
@@ -92,7 +81,7 @@ def filter_by_author(books):
 
 
 def filter_by_year(books):
-
+    """Return books matching the entered publication year."""
     year = input("Enter publication year: ")
 
     filtered_books = []
@@ -106,7 +95,7 @@ def filter_by_year(books):
 
 
 def filter_by_genre(books):
-
+    """Return books matching the entered genre."""
     genre = input("Enter genre: ").lower()
 
     filtered_books = []
@@ -119,12 +108,8 @@ def filter_by_genre(books):
     return filtered_books
 
 
-# ==========================
-# Sort Functions
-# ==========================
-
 def sort_by_title(books):
-
+    """Sort books by title."""
     return sorted(
         books,
         key=lambda book: book["Book_Name"].lower()
@@ -132,7 +117,7 @@ def sort_by_title(books):
 
 
 def sort_by_author(books):
-
+    """Sort books by author."""
     return sorted(
         books,
         key=lambda book: book["Author"].lower()
@@ -140,30 +125,27 @@ def sort_by_author(books):
 
 
 def sort_by_year(books):
-
+    """Sort books by publication year."""
     return sorted(
         books,
         key=lambda book: int(book["Publication_Year"])
     )
 
-def sort_by_genre(books):
 
+def sort_by_genre(books):
+    """Sort books by genre."""
     return sorted(
         books,
         key=lambda book: book["Genre"].lower()
     )
 
 
-# ==========================
-# Sort Menu
-# ==========================
-
 def choose_sort(books):
-    
+    """Prompt for a sort order and return the sorted books."""
     if len(books) == 0:
         print("No books available")
         return
-    
+
     print("Sort Options")
     print("1. Title")
     print("2. Author")
@@ -189,15 +171,10 @@ def choose_sort(books):
         return
 
 
-# ==========================
-# Filter and Sort Combined
-# ==========================
-
 def filter_and_sort():
-
+    """Filter catalog records, then sort the matching books."""
     books = load_books()
 
-    # AC11
     if len(books) == 0:
         print("No books available")
         return
@@ -226,7 +203,6 @@ def filter_and_sort():
         print("Invalid choice")
         return
 
-    # AC10
     if len(books) == 0:
         print("No matching books found")
         return
@@ -236,12 +212,8 @@ def filter_and_sort():
         display_books(sorted_books)
 
 
-# ==========================
-# Filter Only
-# ==========================
-
 def filter_menu():
-
+    """Prompt for a catalog filter and display matching books."""
     books = load_books()
 
     if len(books) == 0:
@@ -274,8 +246,6 @@ def filter_menu():
 
     display_books(books)
 
-
-# ==========================
 
 def main():
     """Run the standalone filter and sort menu."""

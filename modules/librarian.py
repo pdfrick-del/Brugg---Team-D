@@ -1,10 +1,10 @@
-# ---Imports---
 import getpass
 from pathlib import Path
 
-from modules import Books_Inventory, Sort_and_Filter, user_data
+from modules import Books_Inventory
+from modules import Sort_and_Filter
+from modules import user_data
 
-# ---Variables for the Code---
 CSV_PATH = (
     Path(__file__).resolve().parent.parent
     / "data"
@@ -55,7 +55,6 @@ def librarian_login():
             return
 
 
-# ---Menu Options: Add Books, Update Books, delete Books, search books---
 def librarian_menu(user):
     """Execute menu for librarian."""
     while True:

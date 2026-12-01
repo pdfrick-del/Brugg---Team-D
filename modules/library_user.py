@@ -1,17 +1,12 @@
-# ---Imports for the Code---
-import getpass
 from datetime import date
+import getpass
 from pathlib import Path
 
-from modules import (
-    books_Issue,
-    Books_Rating,
-    Books_Inventory,
-    user_data,
-    membership_fees
-)
+from modules import Books_Rating
+from modules import books_Issue
+from modules import membership_fees
+from modules import user_data
 
-# ---Variables for the Code---
 CSV_PATH_LOGIN = (
     Path(__file__).resolve().parent.parent
     / "data"
@@ -34,7 +29,8 @@ FIELDNAMES_LOGIN = [
 FIELDNAMES_FEES = [
     "UserID",
     "Account_Creation_Date",
-    "Anual_Fee", "Late_Fee",
+    "Anual_Fee",
+    "Late_Fee",
     "Outstanding_Amount",
     "Discounts",
     "Notifications",
@@ -42,7 +38,6 @@ FIELDNAMES_FEES = [
 ]
 
 
-# ---Libary User Login---
 def library_user_login():
     """Execute Login for library user."""
     while True:
@@ -138,10 +133,8 @@ def library_user_login():
             print("Please contact your admin.")
 
 
-# ---Menu---
 def library_user_menu(user, fees):
     """Execute menu for library user."""
-    # ---Review of Fees---
     if membership_fees.update_membership_fees(fees):
         registration_date = date.fromisoformat(fees["Account_Creation_Date"])
         outstanding_amount = float(fees["Outstanding_Amount"])
@@ -209,18 +202,18 @@ def library_user_menu(user, fees):
 
         print(
             "What do you want to do", user["Username"], "?\n"
-            "1. viewing account information\n"
-            "2. viewing fees\n"
-            "3. Issued Books\n"
+            "1. View account information\n"
+            "2. View fees\n"
+            "3. View issued books\n"
             "4. Issue a book\n"
-            "5. Log out\n"
-            "6. Rate a book"
+            "5. Rate a book\n"
+            "6. Log out"
         )
 
         while True:
-            choice_options = input("Choose 1, 2, 3, 4, 5, 6 or 7: ").strip()
+            choice_options = input("Choose 1 to 6: ").strip()
 
-            if choice_options in ("1", "2", "3", "4", "5", "6", "7"):
+            if choice_options in ("1", "2", "3", "4", "5", "6"):
                 break
 
             print("Error; return to options.")
@@ -268,21 +261,7 @@ def library_user_menu(user, fees):
                         )
                         break
 
-                    
-
                     elif choice_edit == "3":
-                        user_data.update_user(
-                            CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
-                            user, "Email",
-                            user_data.get_email(
-                                user_data.load_users
-                                (CSV_PATH_LOGIN),
-                                user["UserID"]
-                            )
-                        )
-                        break
-
-                    elif choice_edit == "4":
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
                             user, "Payment_Options",
@@ -290,7 +269,7 @@ def library_user_menu(user, fees):
                         )
                         break
 
-                    elif choice_edit == "5":
+                    elif choice_edit == "4":
                         break
 
                     else:
@@ -300,7 +279,6 @@ def library_user_menu(user, fees):
                     print("Return to choice options")
                     break
 
-            # ---Placeholder Options---
         if choice_options == "2":
             while True:
                 print(
@@ -334,7 +312,9 @@ def library_user_menu(user, fees):
                             "1.Yes\n"
                             "2.No"
                         )
-                        choice_notifications = input("Choose 1, or 2: ").strip()
+                        choice_notifications = input(
+                            "Choose 1, or 2: "
+                        ).strip()
 
                         if choice_notifications == "1":
                             user_data.update_user(
@@ -358,15 +338,12 @@ def library_user_menu(user, fees):
                     break
 
         if choice_options == "3":
-            Books_Inventory.search_book()
-
-        if choice_options == "4":
             books_Issue.display_issued_books(user)
 
-        if choice_options == "5":
+        if choice_options == "4":
             books_Issue.issue_book(user)
 
-        if choice_options == "7":
+        if choice_options == "5":
             Books_Rating.rate_book(user)
 
         if choice_options == "6":

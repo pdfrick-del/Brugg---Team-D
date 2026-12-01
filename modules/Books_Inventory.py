@@ -5,9 +5,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CATALOG_FILE = PROJECT_ROOT / "data" / "fictional_books_catalog.csv"
 
 
-
 def add_book():
-
+    """Prompt for and add a new book to the catalog."""
     book_name = input("Book Name: ")
     author = input("Author: ")
     genre = input("Genre: ")
@@ -16,8 +15,6 @@ def add_book():
     isbn = input("ISBN Number: ")
     book_type = input("Book Type: ")
 
-    # AC2 - Validate Required Fields
-     
     if not all([
         book_name,
         author,
@@ -30,7 +27,6 @@ def add_book():
         print("Field/s is empty")
         return
 
-    # AC3 - Prevent Duplicate ISBN
     with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for book in reader:
@@ -38,7 +34,6 @@ def add_book():
                 print("ISBN already exists")
                 return
 
-    # Generate next serial number
     with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         books = list(reader)
@@ -50,7 +45,6 @@ def add_book():
     ]
     sr_no = max(serial_numbers, default=0) + 1
 
-    # AC1 - Add Book
     with open(CATALOG_FILE, "a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
 
@@ -62,15 +56,15 @@ def add_book():
             page_count,
             publication_year,
             isbn,
-            book_type
+            book_type,
+            ""
         ])
 
-    # AC4 - Success Message
     print("Book added successfully")
 
 
 def update_book():
-
+    """Prompt for an ISBN and update the matching catalog entry."""
     isbn = input("Enter ISBN Number: ")
 
     books = []
@@ -89,14 +83,12 @@ def update_book():
                 book["Genre"] = input("New Genre: ")
                 book["Publication_Year"] = input("New Publication Year: ")
                 book["PageCount_DurationMinutes"] = input(
-                                                          
                     "New Page Count/Duration Minutes: "
                 )
                 book["Book_Type"] = input("New Book Type: ")
 
             books.append(book)
 
-    # AC6
     if not found:
         print("Book not found")
         return
@@ -109,7 +101,8 @@ def update_book():
         "PageCount_DurationMinutes",
         "Publication_Year",
         "ISBN_Number",
-        "Book_Type"
+        "Book_Type",
+        "Average_Rating",
     ]
 
     with open(CATALOG_FILE, "w", newline="", encoding="utf-8") as file:
@@ -118,12 +111,11 @@ def update_book():
         writer.writeheader()
         writer.writerows(books)
 
-    # AC7
     print("Book updated successfully")
 
 
 def delete_book():
-
+    """Prompt for an ISBN and remove the matching catalog entry."""
     isbn = input("Enter ISBN Number: ")
 
     books = []
@@ -140,7 +132,6 @@ def delete_book():
 
             books.append(book)
 
-    # AC9
     if not found:
         print("Book not found")
         return
@@ -153,7 +144,8 @@ def delete_book():
         "PageCount_DurationMinutes",
         "Publication_Year",
         "ISBN_Number",
-        "Book_Type"
+        "Book_Type",
+        "Average_Rating",
     ]
 
     with open(CATALOG_FILE, "w", newline="", encoding="utf-8") as file:
@@ -162,7 +154,6 @@ def delete_book():
         writer.writeheader()
         writer.writerows(books)
 
-    # AC8
     print("Book has been deleted")
 
 
@@ -196,6 +187,7 @@ def _display_books(books):
         ("Publication_Year", "Publication Year"),
         ("ISBN_Number", "ISBN Number"),
         ("Book_Type", "Book Type"),
+        ("Average_Rating", "Average Rating"),
     ]
     headers = [label for _, label in columns]
     rows = [
@@ -209,6 +201,7 @@ def _display_books(books):
     border = "+" + "+".join("-" * (width + 2) for width in widths) + "+"
 
     def format_row(values):
+        """Format one row to the calculated column widths."""
         return "| " + " | ".join(
             value.ljust(width) for value, width in zip(values, widths)
         ) + " |"
@@ -237,15 +230,15 @@ def search_book():
 
 
 def view_catalog():
+    """Display every book in the catalog."""
     with open(CATALOG_FILE, "r", newline="", encoding="utf-8") as file:
         books = list(csv.DictReader(file))
 
     _display_books(books)
 
 
-# Main Menu
-
 def main():
+    """Run the librarian's inventory menu."""
     while True:
         print("===== LIBRARY MENU =====")
         print("1. Add Book")
