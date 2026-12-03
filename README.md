@@ -363,7 +363,34 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 
 ```text
 Brugg---Team-D/
-
+ ├── .vscode/				# VS Code configuration files
+├── Mermaid_Flow_Chart/			# Illustration of the program flow
+│   ├── User Story 1 and 2.md		# Illustration of US-1 and US-2
+│   ├── User Story 3.md			# Illustration of US-3
+│   ├── User Story 4.md			# Illustration of US-4
+│   ├── User Story 5.md			# Illustration of US-5
+│   └── User Story 6.md			# Illustration of US-6
+├── data/				# Folder for CSV Files
+│   ├── Book_Borrowing_records.csv	# Books borrowing records data
+│   ├── Book_Ratings.csv		# Books rating data
+│   ├── Librarian_Login_data.csv	# Librarian login data
+│   ├── Library_User_Fees_data.csv	# Library user fees data
+│   ├── Library_User_Login_data.csv	# Library user login data
+│   └── fictional_books_catalog.csv	# fictional books catalog data
+├── modules/				# Python module to be executed by main.py
+│   ├── Books_Inventory.py		# Code for books inventory
+│   ├── Books_Rating.py			# Code for books rating
+│   ├── Sort_and_Filter.py		# Code for sorting and filtering books
+│   ├── books_Issue.py			# Code for issuing books
+│   ├── librarian.py			# Code for librarian login and menu
+│   ├── library_user.py			# Code for libary user login and menu
+│   ├── membership_fees.py		# Code for calculating membership fees
+│   ├── user_data.py			# Code for user data administration
+├── planning/				# folder for planning and brainstorming during the project
+├── presentation/			# folder were the final presentation is saved
+├── .gitignore				# Files excluded from version control
+├── README.md				# project description and milestones
+└── main.py				# Execution of the program (console application)
 ```
 
 ---
