@@ -59,8 +59,8 @@ We hereby commit:
 
 | Role | Description |
 |---|---|
-|Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory, including searching by book name, author, or ISBN.|
-|Library user|A registered member of the library who can manage their personal information, view their membership fees, and borrow and rate books.|
+|Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory, including searching by book title, author, or ISBN.|
+|Library user|A registered member of the library who can manage their personal information, view their membership fees, and search for, borrow, and rate books.|
 
 ### User Stories 📖
 
