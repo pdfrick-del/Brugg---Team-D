@@ -251,7 +251,7 @@ The application interacts with the user via the console. Users can:
 - Register a new library user account
 - Log in using their credentials
 - View and manage information based on their role
-- View membership fees and manage fee notifications
+- View membership fees and manage fee notifications
 - Search for, borrow, and rate books
 - Access role-specific book management features
 
