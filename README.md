@@ -363,7 +363,7 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 
 ```text
 Brugg---Team-D/
- ├── .vscode/				# VS Code configuration files
+├── .vscode/				# VS Code configuration files
 ├── Mermaid_Flow_Chart/			# Illustration of the program flow
 │   ├── User Story 1 and 2.md		# Illustration of US-1 and US-2
 │   ├── User Story 3.md			# Illustration of US-3
