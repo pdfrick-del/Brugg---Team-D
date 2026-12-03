@@ -345,6 +345,27 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 - Updating data: Existing records are modified and saved when data changes.
 - Deleting data: Records are removed from the corresponding CSV files when required.
 
+---
+
 ## Implementation ⚙️
+
+---
+
+### Technology 🚀
+
+- Python 3.13.15
+- Environment: GitHub Codespaces
+- No external libraries
+
+---
+
+### Repository Structure 📂
+
+```text
+Brugg---Team-D/
+
+```
+
+---
 
 ## Team & Contributions 👥
