@@ -1,4 +1,4 @@
-# Brugg - Team - D - Digital Library Management System 📚
+# Brugg – Team D – Digital Library Management System 📚
 
 ## Authors 👥
 
