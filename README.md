@@ -82,139 +82,139 @@ We hereby commit:
 
 #### User Story 1: Library User Login and Account Information – Patrick
 
-As a library user, I want to select my user role and log in to my account so that I can access the system's features for a library user and view personal information.
+As a library user, I want to select my user role and log in to my account so that I can access the system's library user features and view my personal information.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – Selecting the Library User role:** Given the program has started. When the user selects “Library User” as a user role. Then the system starts the login process required for the selected user role.
+- **AC1 – Selecting the Library User role:** Given the program has started, when the user selects “Library User” as their user role, then the system starts the corresponding login process.
 
-- **AC2 – Creating a new account:** Given a library user is in the login process. When they select the option to create a new account. Then the system allows the user to enter their required username, email address, password, and payment information. If all required information is valid, the system creates and saves the new account.
+- **AC2 – Creating a new account:** Given a library user is in the login process, when they select the option to create a new account, then the system allows them to enter their username, email address, password, and payment information. If all required information is valid, the system creates and saves the new account.
 
-- **AC3 – Entering login credentials:** Given a library user is in the login process. When they select the option to log in. Then the system allows them to type in their e-mail and password.
+- **AC3 – Entering login credentials:** Given a library user is in the login process, when they select the option to log in, then the system allows them to enter their email address and password.
 
-- **AC4 – Verification of login credentials:** Given a library user is entering their login credentials to log in. When the library user has submitted their e-mail and password. Then the system verifies these credentials; if correct, the user is logged in, else they get an error message and get back to the start of the login for the library user, where they can choose between logging in and creating an account.
+- **AC4 – Verification of login credentials:** Given a library user is entering their login credentials, when they submit their email address and password, then the system verifies these credentials. If the credentials are correct, the user is logged in. Otherwise, they receive an error message and return to the library user login menu, where they can choose between logging in and creating an account.
 
-- **AC5 – Showing Options:** Given a library user is successfully logged in. Then the system displays a menu with the following options: viewing account information, viewing fees, searching for books to download, and requesting books. 
+- **AC5 – Displaying menu options:** Given a library user has successfully logged in, then the system displays a menu with the following options: viewing account information, viewing membership fees, searching for books to download, and requesting books.
 
-- **AC6 – View and edit account information:** Given a library user is successfully logged in. When the library user decides on the option “view account”. Then the system shows them their UserID, Name, Password but censored, Username, Email, and saved payment information. The user can decide to edit this information and save it, except the UserID. And to change their password, the user must first enter their current password.
+- **AC6 – Viewing and editing account information:** Given a library user is successfully logged in, when they select the option “view account”, then the system displays their user ID, name, masked password, username, email address, and saved payment information. The user can edit and save all this information except their user ID. To change their password, the user must first enter their current password.
 
-- **AC7 – Forgotten Login Credentials:** Given a library user is in the login process. When the user selects the option “forgot login credentials”. Then the system displays the message: "Please contact your admin."
+- **AC7 – Forgotten login credentials:** Given a library user is in the login process, when they select the option “forgot login credentials”, then the system displays the message “Please contact your admin.”
 
 ---
 
-#### User Story 2: Login librarian – Patrick
+#### User Story 2: Librarian Login – Patrick
 
-As a librarian, I want to select my user role and log in to my account so that I can access the system's features for a librarian. The librarian account is already set up when the application starts.
+As a librarian, I want to select my user role and log in to my account so that I can access the system's librarian features. The librarian account is already set up before the application starts.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – Selecting the librarian role:** Given the program has started. When the user selects “Librarian” as a user role. Then the system starts the login process required for the selected user role.
+- **AC1 – Selecting the Librarian role:** Given the program has started, when the user selects “Librarian” as their user role, then the system starts the corresponding login process.
 
-- **AC2 – Forgotten account information or new account:** Given a librarian is in the login process. When they select "Forgot your account information or don't have an account?". Then the system displays the message: "Please contact your admin."
+- **AC2 – Forgotten or missing account information or new account:** Given a librarian is in the login process, when they select the option “Forgot your account information or don't have an account?”, then the system displays the message “Please contact your admin.”
 
-- **AC3 – Entering login credentials:** Given a librarian is in the login process. When they select "log in". Then the system allows them to enter their ID and password.
+- **AC3 – Entering login credentials:** Given a librarian is in the login process, when they select the option to log in, then the system allows them to enter their ID and password.
 
-- **AC4 – Verification of login credentials:** Given a librarian is entering their login credentials to log in. When the librarian has submitted their ID and password. Then the system verifies these credentials; if correct, the user is logged in, else they get an error message and get back to the start of the login for the librarian.
+- **AC4 – Verification of login credentials:** Given a librarian is entering their login credentials, when they submit their ID and password, then the system verifies these credentials. If the credentials are correct, the user is logged in. Otherwise, they receive an error message and return to the librarian login menu.
 
 ---
 
 #### User Story 3: Manage Books – Amreen
 
-As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate, up-to-date, and available for members to search, borrow, and return books.
+As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate and up to date, and members can search for, borrow, and return books.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
 #### Feature A: Add Book
 
-- **AC1 – Add a New Book:** Given the librarian wants to add a new book to the catalog. When the librarian enters the following mandatory information: Title, Author, ISBN, Genre/Category, Publication Year, Quantity and    submits the book details. Then the book is added to the catalog successfully.
+- **AC1 – Adding a new book:** Given the librarian wants to add a new book to the catalog, when they enter the mandatory information (title, author, ISBN, genre/category, publication year, and quantity) and submit the book details, then the system successfully adds the book to the catalog.
 
-- **AC2 – Validate Required Fields:** Given the librarian is adding a new book. When one or more mandatory fields are empty. Then the system displays a validation message: Field/s is empty and the book is not added to the catalog.
+- **AC2 – Validating required fields:** Given the librarian is adding a new book, when one or more mandatory fields are empty, then the system displays the validation message "Field/s is empty" and the book is not added to the catalog.
 
-- **AC3 – Prevent Duplicate ISBNs:** Given a book with the same ISBN already exists in the catalog. When the librarian attempts to add another book using that ISBN. Then the system rejects the request and displays the message: ISBN already exists.
+- **AC3 – Preventing duplicate ISBNs:** Given a book with the same ISBN already exists in the catalog, when the librarian attempts to add another book using that ISBN, then the system rejects the request and displays the message "ISBN already exists."
 
-- **AC4 – Confirm Successful Addition:** Given valid book information is provided. When the book is successfully saved. Then the system displays the message: Book added successfully and the book appears in the catalog.
+- **AC4 – Confirming successful addition:** Given valid book information is provided, when the book is successfully saved, then the system displays the message "Book added successfully" and the book appears in the catalog.
 
 #### Feature B: Update Book
 
-- **AC5 – Update Existing Book Details:** Given a book exists in the catalog. When the librarian selects the book and updates one or more of the following fields: Title, Author, Genre, Publication Year, and Book Type. Then the book information is updated successfully.
+- **AC5 – Updating existing book details:** Given a book exists in the catalog, when the librarian selects the book and updates one or more of the following fields (title, author, genre, publication year, and book type), then the system successfully updates the book information.
 
-- **AC6 – Book Must Exist Before Update:** Given the librarian wants to update a book. When the specified book cannot be found in the catalog. Then the system displays the message: Book not found and no updates are made.
+- **AC6 – Checking book existence before updating:** Given the librarian wants to update a book, when the specified book cannot be found in the catalog, then the system displays the message "Book not found" and does not make any changes.
 
-- **AC7 – Confirm Successful Update:** Given a valid book exists in the catalog. When the librarian saves the updated information. Then the system displays the message: Book updated successfully.
+- **AC7 – Confirming successful update:** Given a valid book exists in the catalog, when the librarian saves the updated information, then the system displays the message "Book updated successfully".
 
 #### Feature C: Delete Book
 
-- **AC8 – Delete Existing Book:** Given a book exists in the catalog. When the librarian selects the delete option. Then the book is removed from the catalog and the system displays the message: Book has been deleted.
+- **AC8 – Deleting an existing book:** Given a book exists in the catalog, when the librarian selects the delete option, then the system removes the book from the catalog and displays the message "Book has been deleted".
 
-- **AC9 – Book Must Exist Before Deletion:** Given the librarian wants to delete a book. When the specified book cannot be found in the catalog. Then the system displays the message: Book not found and no deletion occurs.
+- **AC9 – Checking book existence before deletion:** Given the librarian wants to delete a book, when the specified book cannot be found in the catalog, then the system displays the message "Book not found" and does not make any changes.
 
-- **AC10 – Catalog Updated After Deletion:** Given a book has been deleted successfully. When the librarian views the catalog. Then the deleted book is no longer displayed in the catalog.
+- **AC10 – Updating the catalog after deletion:** Given a book has been deleted successfully, when the librarian views the catalog, then the deleted book is no longer displayed.
 
 ---
 
 #### User Story 4: Filter and Sort Books – Amreen
 
-As a librarian, I want to filter books by title, author name, publication year and genre and sort the filtered results by these attributes so that I can quickly locate specific books and organize the displayed catalog without changing the stored book information.
+As a librarian, I want to filter books by title, author, publication year, and genre and sort the filtered results by these attributes so that I can quickly locate specific books and organize the displayed catalog without changing the stored book information.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – Filter by Title:** Given a list of books exists in the catalog. When the librarian enters a title or part of a title as a filter. Then only books with matching titles are displayed.
+- **AC1 – Filtering by title:** Given a list of books exists in the catalog, when the librarian enters a title or part of a title as a filter, then only books with matching titles are displayed.
 
-- **AC2 – Filter by Author:** Given books with different authors exist. When the librarian enters an author name as a filter. Then only books written by the matching author are displayed.
+- **AC2 – Filtering by author:** Given books with different authors exist, when the librarian enters an author name as a filter, then only books written by the matching author are displayed.
 
-- **AC3 – Filter by Publication Year:** Given books have publication years. When the librarian enters a publication year as a filter. Then only books published in that year are displayed
+- **AC3 – Filtering by publication year:** Given books have publication years, when the librarian enters a publication year as a filter, then only books published in that year are displayed.
 
-- **AC4 – Filter by Genre:** Given books belong to multiple genres. When the librarian selects a genre filter. Then only books belonging to that genre are displayed.
+- **AC4 – Filtering by genre:** Given books belong to multiple genres, when the librarian selects a genre filter, then only books belonging to that genre are displayed.
  
-- **AC5 – Sort by Title:** Given one or more books are displayed. When the librarian selects "Sort by Title". Then the displayed books are ordered alphabetically from A-Z by title.
+- **AC5 – Sorting by title:** Given one or more books are displayed, when the librarian selects the option "Sort by Title", then the displayed books are ordered alphabetically from A to Z by title.
 
-- **AC6 – Sort by Author:** Given one or more books are displayed. When the librarian selects "Sort by Author". Then the displayed books are ordered alphabetically A-Z by author name.
+- **AC6 – Sorting by author:** Given one or more books are displayed, when the librarian selects the option "Sort by Author", then the displayed books are ordered alphabetically from A to Z by author name.
 
-- **AC7 – Sort by Publication Year:** Given one or more books are displayed. When the librarian selects "Sort by Publication Year". Then the displayed books are ordered from oldest to newest.
+- **AC7 – Sorting by publication year:** Given one or more books are displayed, when the librarian selects the option "Sort by Publication Year", then the displayed books are ordered from oldest to newest.
 
-- **AC8 – Sort by Genre:** Given one or more books are displayed. When the librarian selects "Sort by Genre". Then the displayed books are ordered alphabetically by genre.
+- **AC8 – Sorting by genre:** Given one or more books are displayed, when the librarian selects the option "Sort by Genre", then the displayed books are ordered alphabetically from A to Z by genre.
 
-- **AC9 – Filter and Sort Combined:** Given a filter has been applied. When the librarian selects a sorting option. Then only the filtered books are displayed and sorted according to the selected attribute.
+- **AC9 – Combining filtering and sorting:** Given a filter has been applied, when the librarian selects a sorting option, then only the filtered books are displayed in the order determined by the selected sorting attribute.
 
-- **AC10 – No Matching Results:** Given books exist in the catalog. When the applied filter does not match any books. Then the system displays the message: No matching books found.
+- **AC10 – Handling no matching results:** Given books exist in the catalog, when the applied filter does not match any books, then the system displays the message "No matching books found".
 
-- **AC11 – Empty Catalog Handling:** Given no books exist in the catalog. When the librarian requests filtering or sorting. Then the system displays the message: No books available.
+- **AC11 – Handling an empty catalog:** Given no books exist in the catalog, when the librarian requests filtering or sorting, then the system displays the message "No books available".
 
 ---
 
 #### User Story 5: Issue Books – Amreen
 
-As a registered library user, I want to issue an available book from the online library system. The system shall authenticate the user, verify the existence and availability of the selected book, create a borrowing record and provide clear confirmation or error notifications based on the outcome of the request.
+As a registered library user, I want to borrow an available book from the digital library system so that I can access books from the library's catalog. The system must authenticate the user, verify the existence and availability of the selected book, create a borrowing record, and provide clear confirmation or error messages based on the outcome of the request.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – User Must Be Registered and Logged In:** Given the user wants to issue a book. When the user logs in using valid credentials. Then the system verifies the user's account and allows the book issuing process to continue.
+- **AC1 – Verifying user registration and login:** Given the user wants to borrow a book, when the user logs in using valid credentials, then the system verifies the user's account and allows the book issuing process to continue.
 
-- **AC2 – Book Must Exist:** Given the user wants to issue a book. When the user selects or searches for a book by title, author, or ISBN. Then the system verifies that the book exists in the catalog and allows the issuing process to continue.
+- **AC2 – Checking book existence:** Given the user wants to borrow a book, when the user selects or searches for a book by title, author, or ISBN, then the system verifies that the book exists in the catalog and allows the issuing process to continue.
 
-- **AC3 – Book Must Be Available:** Given the user has selected a book. When the user requests to issue the book. Then the system checks whether the book is available and allows the issue request to proceed if access is available; otherwise, the system displays the message: Book currently unavailable.
+- **AC3 – Checking book availability:** Given the user has selected a book, when the user requests to borrow the book, then the system checks whether the book is available and allows the issue request to proceed if the book is available; otherwise, the system displays the message "Book currently unavailable".
 
-- **AC4 – Successful Issue Confirmation:** Given all validation checks have passed. When the book is issued successfully. Then the system displays: Book issued successfully.
+- **AC4 – Confirming successful book issuance:** Given all validation checks have passed, when the book is issued successfully, then the system displays the message "Book issued successfully".
 
-- **AC5 – User or Book Not Found:** Given the user initiates a book issue request. When the user account or book does not exist. Then the system rejects the request and displays one of the following messages: *User not found" or "E-book not found".
+- **AC5 – Handling missing users or books:** Given the user initiates a book issue request, when the user account or book does not exist, then the system rejects the request and displays one of the following messages: "User not found" or "E-book not found".
 
 ---
  
 #### User Story 6: Membership Fees – Patrick
 
-As a library user, I want to view my membership fees so that I know which I have paid lately and which are still outstanding.
+As a library user, I want to view my membership fees so that I know which fees are still outstanding.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – Viewing membership fees:** Given a library user is logged in. When he chooses the option "membership fees". Then the system shows them the outstanding and upcoming fees as they are due.
+- **AC1 – Viewing membership fees:** Given a library user is logged in, when they select the option "membership fees", then the system displays their outstanding amount and annual fee.
 
-- **AC2 – Notification option:** Given a library user has opened the option "membership fees". When they decide on the option "notifications" within. Then the system gives them the option to activate notifications when a fee is outstanding, which will appear as a message when they log in.
+- **AC2 – Activating fee notifications:** Given a library user has selected the option "membership fees", when they select the option "notifications", then the system allows them to activate notifications for outstanding fees. If notifications are activated and fees are outstanding, the system displays a notification when the user logs in.
 
-- **AC3 – Sending Notifications:** Given a library user has activated notifications for membership fees. When the libary user logs in and the program detects an outstanding amount for that user. Then the system displays a reminder message to the user as soon as they are loged in.
+- **AC3 – Displaying fee notifications:** Given a library user has activated notifications for membership fees, when they log in and the system detects an outstanding amount for their account, then the system immediately displays a reminder message.
 
-- **AC4 – Late fees:** Given a library user has outstanding membership fees. When the user logs in and the annual fee review date (the first day of their registration month) has been reached. Then the system adds a late fee of 10% to the outstanding amount from previous years, provided the late fee for that year has not already been applied.
+- **AC4 – Applying late fees:** Given a library user has outstanding membership fees, when they log in and the annual fee review date (the first day of their registration month) has been reached, then the system adds a late fee of 10% to the outstanding amount from previous years, provided the late fee for that year has not already been applied.
 
-- **AC5 – Discounts:** Given a library user has an account with a recorded creation date. When the program starts and detects that a library user has an account for at least 5 years. Then the system applies a discount to all upcoming membership fees, ensuring that each fee receives the discount only once.
+- **AC5 – Applying membership fee discounts:** Given a library user has an account with a recorded creation date, when the system starts and detects that the user has had their account for at least five years, then the system applies a discount to all upcoming membership fees, ensuring that each fee receives the discount only once.
 
 ---
 
@@ -222,23 +222,23 @@ As a library user, I want to view my membership fees so that I know which I have
 
 As a library user, I want to rate books that I have read so that I can share my opinion and help other users choose books.
 
-#### Acceptance criteria:
+#### Acceptance Criteria:
 
-- **AC1 – Rate a Borrowed Book:** Given I am logged in and have borrowed a book. When I view its details. Then I can submit a rating from 1 to 5 stars.
+- **AC1 – Rating a borrowed book:** Given a library user is logged in and has borrowed a book, when they view its details, then they can submit a rating from 1 to 5 stars.
 
-- **AC2 – Submit a Rating:** Given I am viewing a book's details. When I submit a rating from 1 to 5. Then the rating is saved and a confirmation is displayed.
+- **AC2 – Submitting a rating:** Given a library user is viewing a book's details, when they submit a rating from 1 to 5 stars, then the system saves the rating and displays a confirmation message.
 
-- **AC3 – One Rating per User per Book:** Given I have already rated a book. When I submit another rating for it. Then my existing rating is updated rather than duplicated.
+- **AC3 – Ensuring one rating per user per book:** Given a library user has already rated a book, when they submit another rating for the same book, then the system updates their existing rating instead of creating a duplicate.
 
-- **AC4 – Display Average Rating:** Given a book has ratings. When a user views its details. Then its average rating and total number of ratings are displayed.
+- **AC4 – Displaying the average rating:** Given a book has ratings, when a library user views its details, then the system displays the book's average rating and total number of ratings.
 
-- **AC5 – Restrict Ratings to Eligible Users:** Given I have never borrowed a book. When I view its details. Then I cannot submit a rating and am told that only users who borrowed it can rate it.
+- **AC5 – Restricting ratings to eligible users:** Given a library user has never borrowed a particular book, when they view its details, then the system prevents them from submitting a rating and informs them that only users who have borrowed the book can rate it.
 
-- **AC6 – Validate Rating Value:** Given I submit a rating below 1 or above 5, or a non-integer value. Then the submission is rejected with a validation message.
+- **AC6 – Validating the rating value:** Given a library user is eligible to rate a book, when they submit a rating below 1, above 5, or a non-integer value, then the system rejects the submission and displays a validation message.
 
-- **AC7 – View Personal Rating:** Given I have rated a book. When I return to its details. Then my rating is displayed.
+- **AC7 – Viewing the personal rating:** Given a library user has rated a book, when they return to the book's details, then the system displays their personal rating.
 
-- **AC8 – Rating Updates Statistics:** Given I submit or update a rating. Then the book's average and rating count are recalculated from saved ratings.
+- **AC8 – Updating rating statistics:** Given a library user is eligible to rate a book, when they submit or update a rating, then the system recalculates the book's average rating and total number of ratings based on the saved ratings.
 
 ---
 
