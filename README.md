@@ -42,14 +42,18 @@ We hereby commit:
 ## Analysis 📝 
 
 ### Problem
-Managing and using a digital library without a centralized system can be time-consuming and can lead to errors and inaccurate information.
+- Managing and using a digital library without a centralized system can be time-consuming and can lead to errors and inaccurate information.
 
-Library users need a centralized system where they can view their personal data, keep track of their borrowed books and membership fees, and search for books to borrow.
+- Library users need a centralized system where they can view their personal data, keep track of their borrowed books and membership fees, and search for books to borrow.
 
-Librarians require a centralized system where they can view and manage the library's book inventory, add new books, update book information and remove books.
+- Librarians require a centralized system where they can view and manage the library's book inventory, add new books, update book information and remove books.
 
 ### Scenario 
-The Digital Library Management System addresses these problems by providing a centralized platform. Library users can select their role, register or log in, and manage their account information, view membership fees and borrow books. Librarians can select their role and log in to manage and maintain the library's book inventory.
+- The Digital Library Management System addresses these problems by providing a centralized platform. 
+
+- Library users can select their role, register or log in, manage their account information, view membership fees, and borrow and rate books. 
+
+- Librarians can select their role and log in to manage and maintain the library's book inventory.
 
 ### User Roles
 
