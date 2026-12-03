@@ -311,6 +311,40 @@ print("Error; the password does not meet the requirements.")
 
 ### 3. File Processing
 
+- The application reads, writes, and updates data using CSV files.
+- These files provide persistent data storage across program sessions.
+- All initial datasets contain fictional data created for demonstration and testing purposes.
+
+#### Data Storage
+
+All CSV files are stored in the `data` directory. They contain the following information:
+
+- Library user and librarian account information
+- Membership fees, discounts, and fee notifications
+- Book catalog and inventory information
+- Book borrowing records and issued books
+- Book ratings
+
+#### File Structure
+
+Each CSV file contains a header row defining the column names, followed by individual data records. Values within each record are separated by commas.
+
+#### Example – Extract from `Librarian_Login_data.csv`
+
+```csv
+LibrarianID,Name,Username,Password,Role
+LIB001,Emma Carter,ecarter,Lib@123,Head Librarian
+LIB002,Daniel Brooks,dbrooks,Lib@234,Catalog Librarian
+LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
+```
+
+#### File Operations
+
+- Reading data: The application reads stored data when required.
+- Writing data: New records are saved to the corresponding CSV files.
+- Updating data: Existing records are modified and saved when data changes.
+- Deleting data: Records are removed from the corresponding CSV files when required.
+
 ## Implementation ⚙️
 
 ## Team & Contributions 👥
