@@ -21,12 +21,12 @@ We hereby commit:
 
 | Aid | Purpose | Area |
 |---|---|---|
-|ChatGPT|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
-|ChatGPT|Debugging and discovering potential errors|Source code|
-|ChatGPT|Feedback and suggestions for improvement|Source code review|
-|ChatGPT|Generating fictional datasets|CSV data files|
-|ChatGPT|Linguistic, grammatical and structural review|Project documentation|
-|ChatGPT|Assistance with the use of Mermaid|Visualizing program flow logic|
+|ChatGPT/Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
+|ChatGPT/Co-Pilot|Debugging and discovering potential errors|Source code|
+|ChatGPT/Co-Pilot|Feedback and suggestions for improvement|Source code review|
+|ChatGPT/Co-Pilot|Generating fictional datasets|CSV data files|
+|ChatGPT/Co-Pilot|Linguistic, grammatical and structural review|Project documentation|
+|ChatGPT/Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
 
 ---
 
