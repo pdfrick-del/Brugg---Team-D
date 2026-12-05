@@ -2,8 +2,8 @@
 
 ## Authors 👥
 
-- Amreen Anis Ahmed Khan: amreenanisahmed.khan@students.fhnw.ch
-- Patrick Frick: patrick.frick@students.fhnw.ch
+- Amreen Anis Ahmed Khan: <amreenanisahmed.khan@students.fhnw.ch>
+- Patrick Frick: <patrick.frick@students.fhnw.ch>
 
 ---
 
@@ -27,6 +27,7 @@ We hereby commit:
 |ChatGPT/Co-Pilot|Generating fictional datasets|CSV data files|
 |ChatGPT/Co-Pilot|Linguistic, grammatical and structural review|Project documentation|
 |ChatGPT/Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
+|ChatGPT|Creation of the project banner|
 
 ---
 
