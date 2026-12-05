@@ -1,3 +1,4 @@
+![Digital Library Management System](assets/project_banner.png)
 # Brugg – Team D – Digital Library Management System 📚
 
 ## Authors 👥
