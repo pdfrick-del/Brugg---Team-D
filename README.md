@@ -224,7 +224,7 @@ As a library user, I want to view my membership fees so that I know which fees a
 
 - **AC1 – Viewing membership fees:** Given a library user is logged in, when they select the option "membership fees", then the system displays their outstanding amount and annual fee.
 
-- **AC2 – Activating fee notifications:** Given a library user has selected the option "membership fees", when they select the option "notifications", then the system allows them to activate notifications for outstanding fees. If notifications are activated and fees are outstanding, the system displays a notification when the user logs in.
+- **AC2 – Activating or deactivating fee notifications:** Given a library user has selected the option "membership fees", when they select the option "notifications", then the system allows them to activate or deactivate notifications for outstanding fees. If notifications are activated and fees are outstanding, the system displays a notification when the user logs in.
 
 - **AC3 – Displaying fee notifications:** Given a library user has activated notifications for membership fees, when they log in and the system detects an outstanding amount for their account, then the system immediately displays a reminder message.
 
