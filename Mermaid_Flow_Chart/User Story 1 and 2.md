@@ -30,7 +30,7 @@ flowchart TD
 
     M --> N[View Account Information]
     M --> O[View Membership Fees]
-    M --> P[Search Books]
+    M --> P[Issue Books and view issued books]
     M --> Q[Rate Books]
 
     %% Account Information
