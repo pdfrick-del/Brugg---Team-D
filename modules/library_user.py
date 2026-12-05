@@ -269,9 +269,7 @@ def library_user_menu(user, fees):
                         if current_password == user["Password"]:
                             user_data.update_user(
                                 CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
-                                user, "Password", user_data.get_password(
-                                    (CSV_PATH_LOGIN), user["UserID"]
-                                )
+                                user, "Password", user_data.get_password()
                             )
                             break
                         
@@ -284,8 +282,9 @@ def library_user_menu(user, fees):
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
                             user, "Email", user_data.get_email(
-                                    (CSV_PATH_LOGIN), user["UserID"]
-                                )
+                                user_data.load_users(CSV_PATH_LOGIN),
+                                user["UserID"]
+                            )
                         )
                         break
 
