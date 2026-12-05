@@ -148,7 +148,7 @@ As a librarian, I want to add, update, and delete book records so that the libra
 
 #### Feature A: Add Book
 
-- **AC1 – Adding a new book:** Given the librarian wants to add a new book to the catalog, when they enter the mandatory information (title, author, ISBN, genre/category, publication year, and quantity) and submit the book details, then the system successfully adds the book to the catalog.
+- **AC1 – Adding a new book:** Given the librarian wants to add a new book to the catalog, when they enter the mandatory information (title, author, ISBN, genre/category, publication year, page count/duration minutes, and book type) and submit the book details, then the system successfully adds the book to the catalog.
 
 - **AC2 – Validating required fields:** Given the librarian is adding a new book, when one or more mandatory fields are empty, then the system displays the validation message "Field/s is empty" and the book is not added to the catalog.
 
@@ -158,7 +158,7 @@ As a librarian, I want to add, update, and delete book records so that the libra
 
 #### Feature B: Update Book
 
-- **AC5 – Updating existing book details:** Given a book exists in the catalog, when the librarian selects the book and updates one or more of the following fields (title, author, genre, publication year, and book type), then the system successfully updates the book information.
+- **AC5 – Updating existing book details:** Given a book exists in the catalog, when the librarian selects the book and enters the updated information (title, author, genre, publication year, page count/duration minutes, and book type), then the system successfully updates the book information.
 
 - **AC6 – Checking book existence before updating:** Given the librarian wants to update a book, when the specified book cannot be found in the catalog, then the system displays the message "Book not found" and does not make any changes.
 
@@ -180,7 +180,7 @@ As a librarian, I want to filter books by title, author, publication year, and g
 
 - **AC1 – Filtering by title:** Given a list of books exists in the catalog, when the librarian enters a title or part of a title as a filter, then only books with matching titles are displayed.
 
-- **AC2 – Filtering by author:** Given books with different authors exist, when the librarian enters an author name as a filter, then only books written by the matching author are displayed.
+- **AC2 – Filtering by author:** Given books with different authors exist, when the librarian enters an author name or part of an author name as a filter, then only books with matching author names are displayed.
 
 - **AC3 – Filtering by publication year:** Given books have publication years, when the librarian enters a publication year as a filter, then only books published in that year are displayed.
 
@@ -230,7 +230,7 @@ As a library user, I want to view my membership fees so that I know which fees a
 
 - **AC4 – Applying late fees:** Given a library user has outstanding membership fees, when they log in and the annual fee review date (the first day of their registration month) has been reached, then the system adds a late fee of 10% to the outstanding amount from previous years, provided the late fee for that year has not already been applied.
 
-- **AC5 – Applying membership fee discounts:** Given a library user has an account with a recorded creation date, when the system starts and detects that the user has had their account for at least five years, then the system applies a discount to all upcoming membership fees, ensuring that each fee receives the discount only once.
+- **AC5 – Applying membership fee discounts:** Given a library user has an account with a recorded creation date, when the user logs in and the annual membership fee is due, then the system applies a discount of CHF 5 for accounts at least five years old or CHF 10 for accounts at least ten years old, ensuring that each annual fee receives the discount only once.
 
 ### User Story 7: Rate Books – Amreen
 
