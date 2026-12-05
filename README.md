@@ -373,7 +373,7 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 
 ### Technology 🚀
 
-- Python 3.13.15
+- Python 3.14
 - Environment: Visual Studio Code
 - No external libraries
 
