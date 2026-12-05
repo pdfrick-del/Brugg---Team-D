@@ -1,6 +1,14 @@
 ![Digital Library Management System](assets/project_banner.png)
 # Brugg – Team D – Digital Library Management System 📚
 
+Programming Foundations · FHNW · Autumn Semester 2026 / 2027
+
+## Project Overview
+
+The Digital Library Management System is a Python-based console application developed during the Programming Foundations module. It provides a centralized management system for a fictional digital library, covering library accounts, membership fees, book inventory, book borrowing and ratings.
+
+Further information about the project is provided in the sections below.
+
 ## Authors 👥
 
 - Amreen Anis Ahmed Khan: <amreenanisahmed.khan@students.fhnw.ch>
@@ -8,7 +16,8 @@
 
 ---
 
-*Click on any section heading to expand or collapse its content.*
+> [!NOTE]
+> Click on any section heading to expand or collapse its content.
 
 ---
 
