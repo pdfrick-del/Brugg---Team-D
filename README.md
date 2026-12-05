@@ -11,8 +11,8 @@ Further information about the project is provided in the sections below.
 
 ## Authors 👥
 
-| Name | E-mail |
-|---|---|
+|Name|E-mail|
+|:---:|:---:|
 |Amreen Anis Ahmed Khan|<amreenanisahmed.khan@students.fhnw.ch>|
 |Patrick Frick|<patrick.frick@students.fhnw.ch>|
 
@@ -40,14 +40,14 @@ We hereby commit:
 <details>
 <summary><h2>Declaration of Used Aids 🛠️</h2></summary>
 
-| Aid | Purpose | Area |
-|---|---|---|
-|ChatGPT / Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
-|ChatGPT / Co-Pilot|Testing, debugging and discovering potential errors|Source code|
-|ChatGPT / Co-Pilot|Coaching, feedback and suggestions for improvement|Source code review and project planning|
-|ChatGPT / Co-Pilot|Generating fictional datasets|CSV data files|
-|ChatGPT / Co-Pilot|Linguistic, grammatical and structural review|Project documentation and presentation|
-|ChatGPT / Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
+|Aid|Purpose|Area|
+|:---:|:---|:---|
+|ChatGPT / <br>Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
+|ChatGPT / <br>Co-Pilot|Testing, debugging and discovering potential errors|Source code|
+|ChatGPT / <br>Co-Pilot|Coaching, feedback and suggestions for improvement|Source code review and project planning|
+|ChatGPT / <br>Co-Pilot|Generating fictional datasets|CSV data files|
+|ChatGPT / <br>Co-Pilot|Linguistic, grammatical and structural review|Project documentation and presentation|
+|ChatGPT / <br>Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
 |ChatGPT|Creation of the project banner|README|
 
 </details>
@@ -55,10 +55,10 @@ We hereby commit:
 ---
 
 <details>
-<summary><h2>Tools and Programming Languages 🛠️</h2></summary>
+<summary><h2>Tools and Technologies 🛠️</h2></summary>
 
-| Tool / Technology | Purpose |
-|---|---|
+|Tool / Technology|Purpose|
+:---:|:---|
 |Python|Programming language|
 |Visual Studio Code|Development environment|
 |Git|Version control|
@@ -77,7 +77,7 @@ We hereby commit:
 <details>
 <summary><h2>Analysis 📝</h2></summary>
 
-### Problem
+### Problem ❗
 - Managing and using a digital library without a centralized system can be time-consuming and can lead to errors and inaccurate information.
 
 - Library users need a centralized system where they can view their personal data, keep track of their borrowed books and membership fees, and search for books to borrow.
@@ -86,7 +86,7 @@ We hereby commit:
 
 ---
 
-### Scenario 
+### Scenario 💡
 - The Digital Library Management System addresses these problems by providing a centralized platform. 
 
 - Library users can select their role, register or log in, manage their account information, view membership fees, and borrow and rate books. 
@@ -95,10 +95,10 @@ We hereby commit:
 
 ---
 
-### User Roles
+### User Roles 🎭
 
 | Role | Description |
-|---|---|
+|:---:|:---|
 |Librarian|An employee of the library who is responsible for managing and maintaining the library's book inventory, including searching by book title, author, or ISBN.|
 |Library user|A registered member of the library who can manage their personal information, view their membership fees, and search for, borrow, and rate books.|
 
@@ -106,9 +106,7 @@ We hereby commit:
 
 ### User Stories 📖
 
----
-
-#### User Story 1: Library User Login and Account Information – Patrick
+### User Story 1: Library User Login and Account Information – Patrick
 
 As a library user, I want to select my user role and log in to my account so that I can access the system's library user features and view my personal information.
 
@@ -116,21 +114,19 @@ As a library user, I want to select my user role and log in to my account so tha
 
 - **AC1 – Selecting the Library User role:** Given the program has started, when the user selects “Library User” as their user role, then the system starts the corresponding login process.
 
-- **AC2 – Creating a new account:** Given a library user is in the login process, when they select the option to create a new account, then the system allows them to enter their username, email address, password, and payment information. If all required information is valid, the system creates and saves the new account.
+- **AC2 – Creating a new account:** Given a library user is in the login process, when they select the option to create a new account, then the system allows them to enter their name, username, email address, password, and payment information. If all required information is valid, the system creates and saves the new account.
 
 - **AC3 – Entering login credentials:** Given a library user is in the login process, when they select the option to log in, then the system allows them to enter their email address and password.
 
 - **AC4 – Verification of login credentials:** Given a library user is entering their login credentials, when they submit their email address and password, then the system verifies these credentials. If the credentials are correct, the user is logged in. Otherwise, they receive an error message and return to the library user login menu, where they can choose between logging in and creating an account.
 
-- **AC5 – Displaying menu options:** Given a library user has successfully logged in, then the system displays a menu with the following options: viewing account information, viewing membership fees, searching for books to download, and requesting books.
+- **AC5 – Displaying menu options:** Given a library user has successfully logged in, then the system displays a menu with the following options: viewing account information, viewing membership fees, searching for books to borrow, and rating books.
 
 - **AC6 – Viewing and editing account information:** Given a library user is successfully logged in, when they select the option “view account”, then the system displays their user ID, name, masked password, username, email address, and saved payment information. The user can edit and save all this information except their user ID. To change their password, the user must first enter their current password.
 
 - **AC7 – Forgotten login credentials:** Given a library user is in the login process, when they select the option “forgot login credentials”, then the system displays the message “Please contact your admin.”
 
----
-
-#### User Story 2: Librarian Login – Patrick
+### User Story 2: Librarian Login – Patrick
 
 As a librarian, I want to select my user role and log in to my account so that I can access the system's librarian features. The librarian account is already set up before the application starts.
 
@@ -144,9 +140,7 @@ As a librarian, I want to select my user role and log in to my account so that I
 
 - **AC4 – Verification of login credentials:** Given a librarian is entering their login credentials, when they submit their ID and password, then the system verifies these credentials. If the credentials are correct, the user is logged in. Otherwise, they receive an error message and return to the librarian login menu.
 
----
-
-#### User Story 3: Manage Books – Amreen
+### User Story 3: Manage Books – Amreen
 
 As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate and up to date, and members can search for, borrow, and return books.
 
@@ -178,9 +172,7 @@ As a librarian, I want to add, update, and delete book records so that the libra
 
 - **AC10 – Updating the catalog after deletion:** Given a book has been deleted successfully, when the librarian views the catalog, then the deleted book is no longer displayed.
 
----
-
-#### User Story 4: Filter and Sort Books – Amreen
+### User Story 4: Filter and Sort Books – Amreen
 
 As a librarian, I want to filter books by title, author, publication year, and genre and sort the filtered results by these attributes so that I can quickly locate specific books and organize the displayed catalog without changing the stored book information.
 
@@ -208,9 +200,7 @@ As a librarian, I want to filter books by title, author, publication year, and g
 
 - **AC11 – Handling an empty catalog:** Given no books exist in the catalog, when the librarian requests filtering or sorting, then the system displays the message "No books available".
 
----
-
-#### User Story 5: Issue Books – Amreen
+### User Story 5: Issue Books – Amreen
 
 As a registered library user, I want to borrow an available book from the digital library system so that I can access books from the library's catalog. The system must authenticate the user, verify the existence and availability of the selected book, create a borrowing record, and provide clear confirmation or error messages based on the outcome of the request.
 
@@ -225,10 +215,8 @@ As a registered library user, I want to borrow an available book from the digita
 - **AC4 – Confirming successful book issuance:** Given all validation checks have passed, when the book is issued successfully, then the system displays the message "Book issued successfully".
 
 - **AC5 – Handling missing users or books:** Given the user initiates a book issue request, when the user account or book does not exist, then the system rejects the request and displays one of the following messages: "User not found" or "E-book not found".
-
----
  
-#### User Story 6: Membership Fees – Patrick
+### User Story 6: Membership Fees – Patrick
 
 As a library user, I want to view my membership fees so that I know which fees are still outstanding.
 
@@ -244,9 +232,7 @@ As a library user, I want to view my membership fees so that I know which fees a
 
 - **AC5 – Applying membership fee discounts:** Given a library user has an account with a recorded creation date, when the system starts and detects that the user has had their account for at least five years, then the system applies a discount to all upcoming membership fees, ensuring that each fee receives the discount only once.
 
----
-
-#### User Story 7: Rate Books – Amreen
+### User Story 7: Rate Books – Amreen
 
 As a library user, I want to rate books that I have read so that I can share my opinion and help other users choose books.
 
@@ -388,7 +374,7 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 ### Technology 🚀
 
 - Python 3.13.15
-- Environment: GitHub Codespaces
+- Environment: Visual Studio Code
 - No external libraries
 
 ---
@@ -403,7 +389,9 @@ Brugg---Team-D/
 │   ├── User Story 3.md			# Illustration of US-3
 │   ├── User Story 4.md			# Illustration of US-4
 │   ├── User Story 5.md			# Illustration of US-5
-│   └── User Story 6.md			# Illustration of US-6
+│   ├── User Story 6.md			# Illustration of US-6
+│   └── User Story 7.md			# Illustration of US-7
+├── assets/                             # Folder for assets
 ├── data/				# Folder for CSV Files
 │   ├── Book_Borrowing_records.csv	# Books borrowing records data
 │   ├── Book_Ratings.csv		# Books rating data
@@ -419,7 +407,7 @@ Brugg---Team-D/
 │   ├── librarian.py			# Code for librarian login and menu
 │   ├── library_user.py			# Code for libary user login and menu
 │   ├── membership_fees.py		# Code for calculating membership fees
-│   ├── user_data.py			# Code for user data administration
+│   └── user_data.py			# Code for user data administration
 ├── planning/				# folder for planning and brainstorming during the project
 ├── presentation/			# folder were the final presentation is saved
 ├── .gitignore				# Files excluded from version control
