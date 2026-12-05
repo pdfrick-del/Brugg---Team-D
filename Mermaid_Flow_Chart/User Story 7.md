@@ -1,4 +1,4 @@
-
+``` mermaid
 flowchart TD
 
     A[User Logs In] --> B[View Book Details]
@@ -34,3 +34,5 @@ flowchart TD
     P --> Q[Display Personal Rating]
 
     Q --> R["Display Average Rating<br/>and Total Number of Ratings"]
+
+``` 
