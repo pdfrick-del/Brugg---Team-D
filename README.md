@@ -42,12 +42,12 @@ We hereby commit:
 
 |Aid|Purpose|Area|
 |:---:|:---|:---|
-|ChatGPT / <br>Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
-|ChatGPT / <br>Co-Pilot|Testing, debugging and discovering potential errors|Source code|
-|ChatGPT / <br>Co-Pilot|Coaching, feedback, code suggestions and assistance with improvements|Source code review and project planning|
-|ChatGPT / <br>Co-Pilot|Generating fictional datasets|CSV data files|
-|ChatGPT / <br>Co-Pilot|Linguistic, grammatical and structural review|Project documentation and presentation|
-|ChatGPT / <br>Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
+|ChatGPT, <br>Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
+|ChatGPT, <br>Co-Pilot|Testing, debugging and discovering potential errors|Source code|
+|ChatGPT, <br>Co-Pilot|Coaching, feedback, code suggestions and assistance with improvements|Source code review and project planning|
+|ChatGPT, <br>Co-Pilot|Generating fictional datasets|CSV data files|
+|ChatGPT, <br>Co-Pilot|Linguistic, grammatical and structural review|Project documentation and presentation|
+|ChatGPT, <br>Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
 |ChatGPT|Creation of the project banner|README|
 
 </details>
