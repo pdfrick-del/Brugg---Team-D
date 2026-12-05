@@ -415,11 +415,42 @@ Brugg---Team-D/
 └── main.py				# Execution of the program (console application)
 ```
 
+---
+
+### How to Run 🏃‍➡️
+
+**Requirement:** Python 3.14 or higher
+
+1. Open the project folder in **Visual Studio Code**.
+2. Open the **Terminal**.
+3. Run: **python main.py**
+
+---
+
+### Libraries Used
+
+|Library|Purpose|
+|:---:|:---|
+|csv|Reading and writing CSV files|
+|pathlib|Handling file and directory paths|
+|datetime|Date handling and calculations|
+|getpass|Masked passwort input|
+|string|Password validation using special characters|
+
+- All libraries are part of the Python Standard Library.
+- No external libraries are required to run the application.
+
 </details>
 
 ---
 
 <details>
 <summary><h2>Team & Contributions 👥</h2></summary>
+
+|Name|Contribution|
+|:---|:---|
+|Amreen Anis Ahmed Khan|User Stories 3, 4, 5 and 7|
+|Patrick Frick|User Stories 1, 2 and 6, presentation design|
+|Joint responsibilities|Project planning, documentation, code structuring and testing|
 
 </details>
