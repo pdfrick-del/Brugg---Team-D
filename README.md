@@ -31,6 +31,7 @@ We hereby commit:
 - To clearly document the use of generative AI and other tools
 - To divide the work fairly and contribute equally to the project
 - To cite external sources when necessary
+- To develop the project independently, using only permitted and acknowledged sources and assistance
 
 </details>
 
@@ -41,13 +42,13 @@ We hereby commit:
 
 | Aid | Purpose | Area |
 |---|---|---|
-|ChatGPT/Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
-|ChatGPT/Co-Pilot|Debugging and discovering potential errors|Source code|
-|ChatGPT/Co-Pilot|Feedback and suggestions for improvement|Source code review|
-|ChatGPT/Co-Pilot|Generating fictional datasets|CSV data files|
-|ChatGPT/Co-Pilot|Linguistic, grammatical and structural review|Project documentation|
-|ChatGPT/Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
-|ChatGPT|Creation of the project banner|
+|ChatGPT / Co-Pilot|Explanation of programming concepts and features|Learning and development to apply knowledge in the project|
+|ChatGPT / Co-Pilot|Testing, debugging and discovering potential errors|Source code|
+|ChatGPT / Co-Pilot|Coaching, feedback and suggestions for improvement|Source code review and project planning|
+|ChatGPT / Co-Pilot|Generating fictional datasets|CSV data files|
+|ChatGPT / Co-Pilot|Linguistic, grammatical and structural review|Project documentation and presentation|
+|ChatGPT / Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
+|ChatGPT|Creation of the project banner|README|
 
 </details>
 
