@@ -8,6 +8,10 @@
 
 ---
 
+*Click on any section heading to expand or collapse its content.*
+
+---
+
 <details>
 <summary><h2>Statement of Integrity 📜</h2></summary>
 
