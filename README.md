@@ -8,7 +8,8 @@
 
 ---
 
-## Statement of Integrity 📜
+<details>
+<summary><h2>Statement of Integrity 📜</h2></summary>
 
 We hereby commit:
 
@@ -16,9 +17,12 @@ We hereby commit:
 - To divide the work fairly and contribute equally to the project
 - To cite external sources when necessary
 
+</details>
+
 ---
 
-## Declaration of Used Aids 🛠️
+<details>
+<summary><h2>Declaration of Used Aids 🛠️</h2></summary>
 
 | Aid | Purpose | Area |
 |---|---|---|
@@ -30,9 +34,12 @@ We hereby commit:
 |ChatGPT/Co-Pilot|Assistance with the use of Mermaid|Visualizing program flow logic|
 |ChatGPT|Creation of the project banner|
 
+</details>
+
 ---
 
-## Tools and Programming Languages 🛠️
+<details>
+<summary><h2>Tools and Programming Languages 🛠️</h2></summary>
 
 | Tool / Technology | Purpose |
 |---|---|
@@ -47,9 +54,12 @@ We hereby commit:
 |PowerPoint|Project presentation|
 |Canva|Sourcing animations and visuals for the PowerPoint presentation|
 
+</details>
+
 ---
 
-## Analysis 📝 
+<details>
+<summary><h2>Analysis 📝</h2></summary>
 
 ### Problem
 - Managing and using a digital library without a centralized system can be time-consuming and can lead to errors and inaccurate information.
@@ -242,9 +252,12 @@ As a library user, I want to rate books that I have read so that I can share my 
 
 - **AC8 – Updating rating statistics:** Given a library user is eligible to rate a book, when they submit or update a rating, then the system recalculates the book's average rating and total number of ratings based on the saved ratings.
 
+</details>
+
 ---
 
-## Project Requirements ✅
+<details>
+<summary><h2>Project Requirements ✅</h2></summary>
 
 ### 1. Interactive App (Console Input)
 The application interacts with the user via the console. Users can:
@@ -347,9 +360,12 @@ LIB003,Sophia Reed,sreed,Lib@345,Reference Librarian
 - Updating data: Existing records are modified and saved when data changes.
 - Deleting data: Records are removed from the corresponding CSV files when required.
 
+</details>
+
 ---
 
-## Implementation ⚙️
+<details>
+<summary><h2>Implementation ⚙️</h2></summary>
 
 ---
 
@@ -395,6 +411,11 @@ Brugg---Team-D/
 └── main.py				# Execution of the program (console application)
 ```
 
+</details>
+
 ---
 
-## Team & Contributions 👥
+<details>
+<summary><h2>Team & Contributions 👥</h2></summary>
+
+</details>
