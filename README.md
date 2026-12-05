@@ -391,15 +391,15 @@ Brugg---Team-D/
 │   ├── User Story 5.md			# Illustration of US-5
 │   ├── User Story 6.md			# Illustration of US-6
 │   └── User Story 7.md			# Illustration of US-7
-├── assets/                             # Folder for assets
-├── data/				# Folder for CSV Files
-│   ├── Book_Borrowing_records.csv	# Books borrowing records data
-│   ├── Book_Ratings.csv		# Books rating data
+├── assets/                             # Folder for project assets
+├── data/				# Folder for CSV files
+│   ├── Book_Borrowing_records.csv	# Book borrowing records
+│   ├── Book_Ratings.csv		# Book rating data
 │   ├── Librarian_Login_data.csv	# Librarian login data
 │   ├── Library_User_Fees_data.csv	# Library user fees data
 │   ├── Library_User_Login_data.csv	# Library user login data
-│   └── fictional_books_catalog.csv	# fictional books catalog data
-├── modules/				# Python module to be executed by main.py
+│   └── fictional_books_catalog.csv	# Fictional books catalog data
+├── modules/				# Python modules used by main.py
 │   ├── Books_Inventory.py		# Code for books inventory
 │   ├── Books_Rating.py			# Code for books rating
 │   ├── Sort_and_Filter.py		# Code for sorting and filtering books
@@ -408,10 +408,10 @@ Brugg---Team-D/
 │   ├── library_user.py			# Code for libary user login and menu
 │   ├── membership_fees.py		# Code for calculating membership fees
 │   └── user_data.py			# Code for user data administration
-├── planning/				# folder for planning and brainstorming during the project
-├── presentation/			# folder were the final presentation is saved
+├── planning/				# Folder for planning and brainstorming during the project
+├── presentation/			# Folder where the final presentation is saved
 ├── .gitignore				# Files excluded from version control
-├── README.md				# project description and milestones
+├── README.md				# Project description and milestones
 └── main.py				# Execution of the program (console application)
 ```
 
