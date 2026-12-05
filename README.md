@@ -120,7 +120,7 @@ As a library user, I want to select my user role and log in to my account so tha
 
 - **AC4 – Verification of login credentials:** Given a library user is entering their login credentials, when they submit their email address and password, then the system verifies these credentials. If the credentials are correct, the user is logged in. Otherwise, they receive an error message and return to the library user login menu, where they can choose between logging in and creating an account.
 
-- **AC5 – Displaying menu options:** Given a library user has successfully logged in, then the system displays a menu with the following options: viewing account information, viewing membership fees, searching for books to borrow, and rating books.
+- **AC5 – Displaying menu options:** Given a library user has successfully logged in, then the system displays a menu with the following options: viewing account information, viewing membership fees, viewing issued books, issuing a book, rating a book, and logging out.
 
 - **AC6 – Viewing and editing account information:** Given a library user is successfully logged in, when they select the option “view account”, then the system displays their user ID, name, masked password, username, email address, and saved payment information. The user can edit and save all this information except their user ID. To change their password, the user must first enter their current password.
 
