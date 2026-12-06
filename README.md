@@ -290,6 +290,20 @@ if role in ("1", "2"):
 
 print("Error; return to user role")
 ```
+#### Librarian Functions (`librarian.py`
+
+- **Function Selection:** When the librarian logs in they can enter choices between 1 and 9 to access and use the corresponding functionalities. If any other input is given an error message is displayed "Error; return to options."
+```python
+choice_options = input("Choose 1 to 9: ").strip()
+
+if choice_options in (
+ "1", "2", "3", "4", "5", "6", "7", "8", "9" ):
+break
+
+print("Error; return to options.")
+
+```
+
 #### User Data (`user_data.py`)
 
 - **Username Validation:** When a new library user registers or a library user wants to change their username, the new username must be entered. The system checks whether the username is already assigned to another user in the file `Library_User_Login_data.csv`. If the username is already taken, it displays an error and prompts the user to try again; otherwise, it displays “Username is available” and accepts it.
