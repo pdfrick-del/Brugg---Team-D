@@ -15,7 +15,7 @@ flowchart TD
     E --> H["Filter by Publication Year"]
     E --> I["Filter by Genre"]
 
-    F --> J["Apply Title Filter"]
+    F --> J["Apply Filter"]
     G --> J
     H --> J
     I --> J
