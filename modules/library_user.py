@@ -312,7 +312,7 @@ def library_user_menu(user, fees):
                     "What do you want to do", user["Username"], "?\n"
                     "1. View Fee Information\n"
                     "2. Activate Notification\n"
-                    "3.Return to choice options"
+                    "3. Return to choice options"
                 )
 
                 while True:
