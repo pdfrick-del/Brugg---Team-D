@@ -1,44 +1,47 @@
 ``` mermaid
 flowchart TD
 
-    A([Catalog Opened])
+    A([Start]) --> B{Is Catalog Empty?}
 
-    A --> B{Books Available?}
+    B -- Yes --> C["Display: No books available"]
+    C --> Z([End])
 
-    B -->|No| C[Display 'No Books Available']
-    B -->|Yes| D[Display Catalog]
+    B -- No --> D["Display Book Catalog"]
 
-    D --> E{Apply Filter?}
+    D --> E["Select Filter Type"]
 
-    E -->|Title| F[Filter by Title]
-    E -->|Author| G[Filter by Author]
-    E -->|Year| H[Filter by Publication Year]
-    E -->|Genre| I[Filter by Genre]
-    E -->|No Filter| J[Show All Books]
+    E --> F["Filter by Title"]
+    E --> G["Filter by Author"]
+    E --> H["Filter by Publication Year"]
+    E --> I["Filter by Genre"]
 
-    F --> K
-    G --> K
-    H --> K
-    I --> K
-    J --> K
+    F --> J["Apply Title Filter"]
+    G --> J
+    H --> J
+    I --> J
 
-    K{Matching Books Found?}
+    J --> K{Any Matching Books?}
 
-    K -->|No| L[Display 'No Matching Books Found']
-```
-    K -->|Yes| M[Display Filtered Results]
+    K -- No --> L["Display: No matching books found"]
+    L --> Z
 
-    M --> N{Sort Results?}
+    K -- Yes --> M["Display Filtered Results"]
 
-    N -->|Title| O[Sort A-Z by Title]
-    N -->|Author| P[Sort A-Z by Author]
-    N -->|Year| Q[Sort Oldest to Newest]
-    N -->|Genre| R[Sort A-Z by Genre]
-    N -->|None| S[Display Current Results]
+    M --> N{Apply Sorting?}
 
-    O --> S
-    P --> S
-    Q --> S
-    R --> S
+    N -- No --> Z
 
-    S --> T([End])
+    N -- Yes --> O["Select Sort Option"]
+
+    O --> P["Sort by Title (A-Z)"]
+    O --> Q["Sort by Author (A-Z)"]
+    O --> R["Sort by Publication Year (Oldest-Newest)"]
+    O --> S["Sort by Genre (A-Z)"]
+
+    P --> T["Display Sorted Results"]
+    Q --> T
+    R --> T
+    S --> T
+
+    T --> Z([End])
+``` 

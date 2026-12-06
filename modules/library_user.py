@@ -262,14 +262,41 @@ def library_user_menu(user, fees):
                         break
 
                     elif choice_edit == "3":
+                        current_password = getpass.getpass(
+                            "Enter current password: ", echo_char="*"
+                        )
+
+                        if current_password == user["Password"]:
+                            user_data.update_user(
+                                CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
+                                user, "Password", user_data.get_password()
+                            )
+                            break
+                        
+                        else:
+                            print("Incorrect password.")                        
+
+                        break
+
+                    elif choice_edit == "4":
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
-                            user, "Payment_Options",
+                            user, "Email", user_data.get_email(
+                                user_data.load_users(CSV_PATH_LOGIN),
+                                user["UserID"]
+                            )
+                        )
+                        break
+
+                    elif choice_edit == "5":
+                        user_data.update_user(
+                            CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
+                            user, "Payment_Options", 
                             user_data.get_payment_options()
                         )
                         break
 
-                    elif choice_edit == "4":
+                    elif choice_edit == "6":
                         break
 
                     else:

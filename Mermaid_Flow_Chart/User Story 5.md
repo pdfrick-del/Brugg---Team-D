@@ -1,41 +1,42 @@
 ``` mermaid 
 flowchart TD
 
-    A([Start Issue Process])
+    A([Start]) --> B[User Login]
 
-    A --> B{User Logged In?}
+    B --> C{Valid User Account?}
 
-    B -->|No| C[Display 'User Not Found']
-    B -->|Yes| D[Search or Select Book]
+    C -- No --> D["Display: User not found"]
+    D --> Z([End])
 
-    D --> E{Book Exists?}
+    C -- Yes --> E[Search Book by Title, Author, or ISBN]
 
-    E -->|No| F[Display 'E-Book Not Found']
-    E -->|Yes| G{Book Available?}
+    E --> F{Book Exists?}
 
-    G -->|No| H[Display 'Book Currently Unavailable']
+    F -- No --> G["Display: E-book not found"]
+    G --> Z
 
-    G -->|Yes| I[Issue Book]
+    F -- Yes --> H[Select Book]
 
-    I --> J[Create Borrowing Record]
+    H --> I{Book Available?}
 
-    J --> K[Store User ID]
-    K --> L[Store ISBN]
-    L --> M[Store Issue Date]
-    M --> N[Set Expiry Date = Issue Date + 7 Days]
+    I -- No --> J["Display: Book currently unavailable"]
+    J --> Z
 
-    N --> O[Grant Read & Download Access]
+    I -- Yes --> K[Create Borrowing Record]
 
-    O --> P[Display Issue Date and Due Date]
+    K --> L[Set Issue Date]
 
-    P --> Q[Display 'Book Issued Successfully']
+    L --> M[Set Return Date = Issue Date + 7 Days]
 
-    Q --> R{7 Days Elapsed?}
+    M --> N[Save Borrowing Record]
 
-    R -->|No| R
+    N --> O[Mark Book as Issued]
+
+    O --> P["Display: Book issued successfully"]
+
+    P --> Q[User Can View Issued Books]
+
+    Q --> R[Book Automatically Marked Returned After 7 Days]
+
+    R --> Z([End])
 ```
-    R -->|Yes| S[Revoke Access]
-
-    S --> T[Mark Book as Returned]
-
-    T --> U([End])

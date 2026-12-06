@@ -7,7 +7,7 @@ flowchart TD
     %% Library User Login
     B -->|Library User| C[Library User Login Menu]
 
-    C -->|Create Account| D[Enter Username, Email, Password, Payment Info]
+    C -->|Create Account| D[Enter Name, Username, Email, Password, Payment Info]
     D --> E{Information Valid?}
     E -->|No| F[Display Validation Error]
     F --> C
@@ -30,8 +30,8 @@ flowchart TD
 
     M --> N[View Account Information]
     M --> O[View Membership Fees]
-    M --> P[Search Books]
-    M --> Q[Request Books]
+    M --> P[Issue Books and view issued books]
+    M --> Q[Rate Books]
 
     %% Account Information
     N --> R[Display User ID, Name, Username, Email, Payment Info]
