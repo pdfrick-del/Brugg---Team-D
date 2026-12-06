@@ -255,8 +255,8 @@ def library_user_menu(user, fees):
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
                             user, "Username",
                             user_data.get_username(
-                                user_data.load_users
-                                (CSV_PATH_LOGIN), user["UserID"]
+                                user_data.load_users(CSV_PATH_LOGIN),
+                                user["UserID"]
                             )
                         )
                         break
@@ -272,9 +272,9 @@ def library_user_menu(user, fees):
                                 user, "Password", user_data.get_password()
                             )
                             break
-                        
+
                         else:
-                            print("Incorrect password.")                        
+                            print("Incorrect password.")
 
                         break
 
@@ -291,7 +291,7 @@ def library_user_menu(user, fees):
                     elif choice_edit == "5":
                         user_data.update_user(
                             CSV_PATH_LOGIN, FIELDNAMES_LOGIN,
-                            user, "Payment_Options", 
+                            user, "Payment_Options",
                             user_data.get_payment_options()
                         )
                         break
