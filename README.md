@@ -303,7 +303,6 @@ break
 print("Error; return to options.")
 
 ```
-
 #### User Data (`user_data.py`)
 
 - **Username Validation:** When a new library user registers or a library user wants to change their username, the new username must be entered. The system checks whether the username is already assigned to another user in the file `Library_User_Login_data.csv`. If the username is already taken, it displays an error and prompts the user to try again; otherwise, it displays “Username is available” and accepts it.
@@ -338,8 +337,8 @@ if (
 print("Error; the password does not meet the requirements.")
 ```
 
-
-- **Ratings Validation:** (`Books_Ratings.py`)
+- **Ratings Validation:** (`Books_Ratings.py`) When a library user logs in successfully and wishes to rate an already issued book, they can do so by entering a whole number between 1-5. All other inputs will return the following prompt: "Rating must be a whole number between 1 and 5." The user would be asked again to rate the book until a valid input is entered or if the user logs out.
+  
 ```python
 def submit_rating(user_id, isbn, rating):
     """Save or replace one user's rating for a catalog book."""
@@ -357,6 +356,21 @@ def submit_rating(user_id, isbn, rating):
     if rating_value < 1 or rating_value > 5:
         return False, "Rating must be a whole number between 1 and 5."
 
+```
+-**Search validation:** (Books.Inventory.py): A logged in librarian can search any books in the fictional_books_catalog.csv by entering one of the following details:Enter a book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
+
+```python
+def search_book():
+    """Prompt for a book name, author, or ISBN and display matches."""
+    search_text = input("Enter a book name, author, or ISBN: ").strip()
+    if not search_text:
+        print("Search term cannot be empty")
+        return
+
+    books = search_books(search_text)
+    if not books:
+        print("No matching books found")
+        return
 ```
 ---
 
