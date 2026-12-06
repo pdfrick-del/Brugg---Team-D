@@ -32,7 +32,7 @@ flowchart TD
 
     M --> Continue
 
-    N --> O{Member for 5+ Years?}
+    Continue --> O{Member for 5+ Years?}
 
     O -->|No| R([End])
     O -->|Yes| P[Apply Discount to Upcoming Fees]
