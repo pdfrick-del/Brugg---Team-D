@@ -5,7 +5,7 @@ flowchart TD
 
     A --> B{Outstanding Fee Notification Enabled?}
 
-    B -->|Yes| C{Overdue Fee Exists?}
+    B -->|Yes| C{Outstanding Fee Exists?}
     B -->|No| F
 
     C -->|Yes| D[Display Reminder Message]
@@ -17,7 +17,7 @@ flowchart TD
 
     G --> H{Manage Notifications?}
 
-    H -->|Enable| I[Activate Notifications]
+    H -->|Enable| I[Activate or Deactivate Notifications]
     H -->|Skip| J
 
     I --> J[Fee Processing]
