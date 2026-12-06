@@ -5,7 +5,7 @@ flowchart TD
 
     A --> B{Outstanding Fee Notification Enabled?}
 
-    B -->|Yes| C{Outstanding Fee Exists?}
+    B -->|Yes| C{Overdue Fee Exists?}
     B -->|No| F
 
     C -->|Yes| D[Display Reminder Message]
@@ -24,9 +24,13 @@ flowchart TD
 
     J --> K{Annual Fee Review Date Reached?}
 
+    K -->|No| N
     K -->|Yes| L{Outstanding Fees Exist?}
 
+    L -->|No| N
     L -->|Yes| M[Add 10% Late Fee Once Per Year]
+
+    M --> N
 
     N --> O{Member for 5+ Years?}
 
