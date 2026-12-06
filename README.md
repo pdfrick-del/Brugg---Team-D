@@ -343,7 +343,9 @@ if (
 print("Error; the password does not meet the requirements.")
 ```
 
-- **Ratings Validation:** (`Books_Ratings.py`) When a library user logs in successfully and wishes to rate an already issued book, they can do so by entering a whole number between 1-5. All other inputs will return the following prompt: "Rating must be a whole number between 1 and 5." The user would be asked again to rate the book until a valid input is entered or if the user logs out.
+#### Books Rating (`Books_Ratings.py`)
+
+- **Ratings Validation:** When a library user logs in successfully and wishes to rate an already issued book, they can do so by entering a whole number between 1-5. All other inputs will return the following prompt: "Rating must be a whole number between 1 and 5." The user would be asked again to rate the book until a valid input is entered or if the user logs out.
   
 ```python
 def submit_rating(user_id, isbn, rating):
@@ -363,7 +365,10 @@ def submit_rating(user_id, isbn, rating):
         return False, "Rating must be a whole number between 1 and 5."
 
 ```
--**Search validation:** (Books.Inventory.py): As a logged in librarian I can search any books in the fictional_books_catalog.csv by entering one of the following details:Book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
+
+#### Books Inventory (`Books_Inventory.py`)
+
+-**Search validation:** As a logged in librarian I can search any books in the fictional_books_catalog.csv by entering one of the following details:Book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
 
 ```python
 def search_book():
