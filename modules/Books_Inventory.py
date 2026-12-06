@@ -214,17 +214,7 @@ def _display_books(books):
     print(border)
 
 
-def search_book():
-    """Prompt for a book name, author, or ISBN and display matches."""
-    search_text = input("Enter a book name, author, or ISBN: ").strip()
-    if not search_text:
-        print("Search term cannot be empty")
-        return
 
-    books = search_books(search_text)
-    if not books:
-        print("No matching books found")
-        return
 
     _display_books(books)
 
