@@ -142,7 +142,7 @@ As a librarian, I want to select my user role and log in to my account so that I
 
 ### User Story 3: Manage Books – Amreen
 
-As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate and up to date, and members can search for, borrow, and return books.
+As a librarian, I want to add, update, and delete book records so that the library catalog remains accurate and up to date.
 
 #### Acceptance Criteria:
 
