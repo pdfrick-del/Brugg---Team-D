@@ -216,11 +216,11 @@ As a registered library user, I want to borrow an available book from the digita
 
 - **AC5 – Handling missing users or books:** Given the user initiates a book issue request, when the user account or book does not exist, then the system rejects the request and displays one of the following messages: "User not found" or "E-book not found".
 
-- **AC6 – Creating and savings a borrowing record:** Given the user initiates a book issue request,when a borrowing record is created and then it is saved.
+- **AC6 – Creating and saving a borrowing record:** Given a library user wants to borrow a book, when the book is successfully issued, then the system creates and saves a borrowing record.
 
-- **AC7 – 7 day Borrowing period:** Given the user initiates a book issue request, when the user issues a book, then a 7 day borrowing record is created and the book is automatically marked as returned after 7 days.
+- **AC7 – Seven-day borrowing period:** Given a library user successfully borrows a book, when the seven-day borrowing period expires, then the system marks the book as returned during the next borrowing status check.
 
-- **AC8 – View Issued books:** Given the user initiates a book issue request, when the user account wants to view issued books then he can view the same with View Issued books function.
+- **AC8 – Viewing issued books:** Given a library user is logged in, when they select the option to view issued books, then the system displays their currently issued books.
 
 ### User Story 6: Membership Fees – Patrick
 
@@ -303,8 +303,9 @@ print("Error; return to user role")
 choice_options = input("Choose 1 to 9: ").strip()
 
 if choice_options in (
- "1", "2", "3", "4", "5", "6", "7", "8", "9" ):
-break
+ "1", "2", "3", "4", "5", "6", "7", "8", "9"
+):
+    break
 
 print("Error; return to options.")
 
@@ -343,9 +344,9 @@ if (
 print("Error; the password does not meet the requirements.")
 ```
 
-#### Books Rating (`Books_Ratings.py`)
+#### Books Rating (`Books_Rating.py`)
 
-- **Ratings Validation:** When a library user logs in successfully and wishes to rate an already issued book, they can do so by entering a whole number between 1-5. All other inputs will return the following prompt: "Rating must be a whole number between 1 and 5." The user would be asked again to rate the book until a valid input is entered or if the user logs out.
+- **Ratings Validation:** When a library user logs in successfully and wishes to rate an already issued book, they can do so by entering a whole number between 1-5. All other inputs will return the following prompt: "Rating must be a whole number between 1 and 5." 
   
 ```python
 def submit_rating(user_id, isbn, rating):
@@ -368,7 +369,7 @@ def submit_rating(user_id, isbn, rating):
 
 #### Books Inventory (`Books_Inventory.py`)
 
--**Search validation:** As a logged in librarian I can search any books in the fictional_books_catalog.csv by entering one of the following details:Book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
+- **Search validation:** As a logged in librarian I can search any books in the fictional_books_catalog.csv by entering one of the following details:Book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
 
 ```python
 def search_book():
@@ -464,7 +465,7 @@ Brugg---Team-D/
 │   ├── Sort_and_Filter.py		# Code for sorting and filtering books
 │   ├── books_Issue.py			# Code for issuing books
 │   ├── librarian.py			# Code for librarian login and menu
-│   ├── library_user.py			# Code for libary user login and menu
+│   ├── library_user.py			# Code for library user login and menu
 │   ├── membership_fees.py		# Code for calculating membership fees
 │   └── user_data.py			# Code for user data administration
 ├── planning/				# Folder for planning and brainstorming during the project
@@ -493,7 +494,7 @@ Brugg---Team-D/
 |csv|Reading and writing CSV files|
 |pathlib|Handling file and directory paths|
 |datetime|Date handling and calculations|
-|getpass|Masked passwort input|
+|getpass|Masked password input|
 |string|Password validation using special characters|
 
 - All libraries are part of the Python Standard Library.
