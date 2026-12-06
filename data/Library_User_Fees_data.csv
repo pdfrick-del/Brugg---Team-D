@@ -1,4 +1,4 @@
-UserID,Account_Creation_Date,Anual_Fee,Late_Fee,Outstanding_Amount,Discounts,Notifications,Last_Update
+UserID,Account_Creation_Date,Annual_Fee,Late_Fee,Outstanding_Amount,Discounts,Notifications,Last_Update
 U001,2015-08-08,40,8.0,128.0,10,YES,2026-08-01
 U002,2022-07-23,50,0,0,0,NO,2026-07-01
 U003,2009-12-31,40,17.2,229.2,10,YES,2026-12-02

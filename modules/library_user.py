@@ -29,7 +29,7 @@ FIELDNAMES_LOGIN = [
 FIELDNAMES_FEES = [
     "UserID",
     "Account_Creation_Date",
-    "Anual_Fee",
+    "Annual_Fee",
     "Late_Fee",
     "Outstanding_Amount",
     "Discounts",
@@ -114,7 +114,7 @@ def library_user_login():
                     fees.append({
                         "UserID": new_user_id,
                         "Account_Creation_Date": registration_date,
-                        "Anual_Fee": 50,
+                        "Annual_Fee": 50,
                         "Late_Fee": 0,
                         "Outstanding_Amount": 50,
                         "Discounts": 0,
@@ -140,11 +140,11 @@ def library_user_menu(user, fees):
         outstanding_amount = float(fees["Outstanding_Amount"])
 
         discount = membership_fees.calculate_discount(registration_date)
-        anual_fee = membership_fees.calculating_anual_fee(registration_date)
-        outstanding_amount = membership_fees.adding_current_anual_fee(
-            outstanding_amount, anual_fee
+        annual_fee = membership_fees.calculating_annual_fee(registration_date)
+        outstanding_amount = membership_fees.adding_current_annual_fee(
+            outstanding_amount, annual_fee
         )
-        late_fee = membership_fees.late_fee(outstanding_amount, anual_fee)
+        late_fee = membership_fees.late_fee(outstanding_amount, annual_fee)
         outstanding_amount = membership_fees.adding_current_late_fee(
             outstanding_amount, late_fee
             )
@@ -160,8 +160,8 @@ def library_user_menu(user, fees):
             CSV_PATH_FEES,
             FIELDNAMES_FEES,
             fees,
-            "Anual_Fee",
-            anual_fee
+            "Annual_Fee",
+            annual_fee
         )
         user_data.update_user(
             CSV_PATH_FEES,
@@ -323,7 +323,7 @@ def library_user_menu(user, fees):
                             f"User ID: {fees['UserID']}\n"
                             "Account Creation Date: "
                             f"{fees['Account_Creation_Date']}\n"
-                            f"Anual Fee: {fees['Anual_Fee']}\n"
+                            f"Annual Fee: {fees['Annual_Fee']}\n"
                             "Late Fee: "
                             f"{fees['Late_Fee']}\n"
                             "Outstanding Amount: "

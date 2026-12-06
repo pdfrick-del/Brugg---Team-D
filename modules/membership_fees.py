@@ -6,7 +6,7 @@ CSV_PATH_FEES = (
     / "data"
     / "Library_User_Fees_data.csv"
 )
-ANUAL_FEE = 50
+ANNUAL_FEE = 50
 
 
 def update_membership_fees(fees):
@@ -15,9 +15,9 @@ def update_membership_fees(fees):
     registration_date = date.fromisoformat(fees["Account_Creation_Date"])
     last_update = date.fromisoformat(fees["Last_Update"])
 
-    anual_date = date(today.year, registration_date.month, 1)
+    annual_date = date(today.year, registration_date.month, 1)
 
-    return last_update < anual_date <= today
+    return last_update < annual_date <= today
 
 
 def calculate_discount(registration_date):
@@ -40,21 +40,21 @@ def calculate_discount(registration_date):
     return 0
 
 
-def calculating_anual_fee(registration_date):
+def calculating_annual_fee(registration_date):
     """Return the annual fee after applying the account discount."""
-    anual_fee = ANUAL_FEE - calculate_discount(registration_date)
-    return anual_fee
+    annual_fee = ANNUAL_FEE - calculate_discount(registration_date)
+    return annual_fee
 
 
-def adding_current_anual_fee(outstanding_amount, anual_fee):
+def adding_current_annual_fee(outstanding_amount, annual_fee):
     """Add the annual fee to the outstanding balance."""
-    outstanding_amount = outstanding_amount + anual_fee
+    outstanding_amount = outstanding_amount + annual_fee
     return outstanding_amount
 
 
-def late_fee(outstanding_amount, anual_fee):
+def late_fee(outstanding_amount, annual_fee):
     """Calculate the late fee on the balance excluding this year's fee."""
-    late_fee = (outstanding_amount - anual_fee) * 0.1
+    late_fee = (outstanding_amount - annual_fee) * 0.1
     return late_fee
 
 
