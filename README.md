@@ -290,7 +290,7 @@ if role in ("1", "2"):
 
 print("Error; return to user role")
 ```
-#### Librarian Functions (`librarian.py`
+#### Librarian Functions (`librarian.py`)
 
 - **Function Selection:** When the librarian logs in they can enter choices between 1 and 9 to access and use the corresponding functionalities. If any other input is given an error message is displayed "Error; return to options."
 ```python
@@ -337,6 +337,27 @@ if (
 
 print("Error; the password does not meet the requirements.")
 ```
+
+
+- **Ratings Validation:** (`Books_Ratings.py`)
+```python
+def submit_rating(user_id, isbn, rating):
+    """Save or replace one user's rating for a catalog book."""
+if isinstance(rating, bool):
+ return False, "Rating must be a whole number between 1 and 5."
+ if isinstance(rating, str):
+  normalized_rating = rating.strip()
+  if not normalized_rating.isdigit():
+   return False, "Rating must be a whole number between 1 and 5."
+   rating_value = int(normalized_rating)
+    elif isinstance(rating, int):
+     rating_value = rating
+      else:
+        return False, "Rating must be a whole number between 1 and 5."
+      if rating_value < 1 or rating_value > 5:
+        return False, "Rating must be a whole number between 1 and 5."
+```
+
 
 ---
 
