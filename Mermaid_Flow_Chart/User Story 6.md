@@ -24,10 +24,10 @@ flowchart TD
 
     J --> K{Annual Fee Review Date Reached?}
 
-    K -->|No| N
+    K -->|No|
     K -->|Yes| L{Outstanding Fees Exist?}
 
-    L -->|No| N
+    L -->|No|
     L -->|Yes| M[Add 10% Late Fee Once Per Year]
 
     N --> O{Member for 5+ Years?}
