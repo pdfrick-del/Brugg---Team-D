@@ -215,7 +215,13 @@ As a registered library user, I want to borrow an available book from the digita
 - **AC4 – Confirming successful book issuance:** Given all validation checks have passed, when the book is issued successfully, then the system displays the message "Book issued successfully".
 
 - **AC5 – Handling missing users or books:** Given the user initiates a book issue request, when the user account or book does not exist, then the system rejects the request and displays one of the following messages: "User not found" or "E-book not found".
- 
+
+- **AC6 – Creating and savings a borrowing record:** Given the user initiates a book issue request,when a borrowing record is created and then it is saved.
+
+- **AC7 – 7 day Borrowing period:** Given the user initiates a book issue request, when the user issues a book, then a 7 day borrowing record is created and the book is automatically marked as returned after 7 days.
+
+- **AC8 – View Issued books:** Given the user initiates a book issue request, when the user account wants to view issued books then he can view the same with View Issued books function.
+
 ### User Story 6: Membership Fees – Patrick
 
 As a library user, I want to view my membership fees so that I know which fees are still outstanding.
