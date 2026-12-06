@@ -343,22 +343,21 @@ print("Error; the password does not meet the requirements.")
 ```python
 def submit_rating(user_id, isbn, rating):
     """Save or replace one user's rating for a catalog book."""
-if isinstance(rating, bool):
- return False, "Rating must be a whole number between 1 and 5."
- if isinstance(rating, str):
-  normalized_rating = rating.strip()
-  if not normalized_rating.isdigit():
-   return False, "Rating must be a whole number between 1 and 5."
-   rating_value = int(normalized_rating)
+    if isinstance(rating, bool):
+        return False, "Rating must be a whole number between 1 and 5."
+    if isinstance(rating, str):
+        normalized_rating = rating.strip()
+        if not normalized_rating.isdigit():
+            return False, "Rating must be a whole number between 1 and 5."
+        rating_value = int(normalized_rating)
     elif isinstance(rating, int):
-     rating_value = rating
-      else:
+        rating_value = rating
+    else:
         return False, "Rating must be a whole number between 1 and 5."
-      if rating_value < 1 or rating_value > 5:
+    if rating_value < 1 or rating_value > 5:
         return False, "Rating must be a whole number between 1 and 5."
+
 ```
-
-
 ---
 
 ### 3. File Processing
