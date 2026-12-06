@@ -17,7 +17,7 @@ flowchart TD
 
     G --> H{Manage Notifications?}
 
-    H -->|Enable| I[Activate or Deactivate Notifications]
+    H -->|Yes| I[Activate or Deactivate Notifications]
     H -->|Skip| J
 
     I --> J[Fee Processing]
@@ -29,8 +29,6 @@ flowchart TD
 
     L -->|No| N
     L -->|Yes| M[Add 10% Late Fee Once Per Year]
-
-    M --> N
 
     N --> O{Member for 5+ Years?}
 
