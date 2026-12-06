@@ -357,7 +357,7 @@ def submit_rating(user_id, isbn, rating):
         return False, "Rating must be a whole number between 1 and 5."
 
 ```
--**Search validation:** (Books.Inventory.py): A logged in librarian can search any books in the fictional_books_catalog.csv by entering one of the following details:Enter a book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
+-**Search validation:** (Books.Inventory.py): As a logged in librarian I can search any books in the fictional_books_catalog.csv by entering one of the following details:Book name, author, or ISBN. If no input is given the prompt would be "Search term cannot be empty" or if the book doesn't exist it would display "No matching books found".
 
 ```python
 def search_book():
