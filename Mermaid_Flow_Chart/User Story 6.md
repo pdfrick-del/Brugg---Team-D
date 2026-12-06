@@ -30,7 +30,7 @@ flowchart TD
     L -->|No| N
     L -->|Yes| M[Add 10% Late Fee Once Per Year]
 
-    M --> N
+    M --> Continue
 
     N --> O{Member for 5+ Years?}
 
